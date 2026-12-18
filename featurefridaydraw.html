@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Feature Friday Draw</title>
+  <title>Name Draw</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 400px; margin: 50px auto; text-align: center; padding: 0 20px; }
-    input, button { padding: 10px; font-size: 16px; width: 100%; margin-top: 10px; box-sizing: border-box; }
+    input[type="text"], button { padding: 10px; font-size: 16px; width: 100%; margin-top: 10px; box-sizing: border-box; }
     button { background: #2ea44f; color: white; border: none; border-radius: 6px; cursor: pointer; }
     #winner-box { display: none; padding: 20px; background: #f0f8ff; border-radius: 8px; border: 2px solid #0969da; }
+    #admin-box { display: none; margin-top: 30px; padding: 15px; border: 1px dashed #888; border-radius: 8px; background: #fafafa; }
+    .reset-btn { background: #cf222e; }
   </style>
 </head>
 <body>
@@ -26,19 +28,41 @@
     <h1 id="winner-name"></h1>
   </div>
 
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzNjxBeRa9O0u_EwYjYP6lhBBRNCJ9CjzxtjA0IB6Nqq2_RQNXKuO9qa378boI8JUZF/exec";
+  <!-- Hidden unless ?admin=YOUR_PASSWORD is in the URL -->
+  <div id="admin-box">
+    <h3>Admin Controls</h3>
+    <label>
+      <input type="checkbox" id="clear-names" checked> Clear previous entries
+    </label>
+    <button class="reset-btn" id="reset-btn">Start New Round</button>
+    <p id="admin-status"></p>
+  </div>
 
-    // Check if a winner has been picked when the page loads
-    fetch(SCRIPT_URL)
-      .then(res => res.json())
-      .then(data => {
-        if (data.winner && data.winner !== "Pending...") {
-          document.getElementById("entry-box").style.display = "none";
-          document.getElementById("winner-box").style.display = "block";
-          document.getElementById("winner-name").textContent = data.winner;
-        }
-      });
+  <script>
+    const SCRIPT_URL = "YOUR_WEB_APP_URL";
+    const urlParams = new URLSearchParams(window.location.search);
+    const adminPassword = urlParams.get("admin");
+
+    if (adminPassword) {
+      document.getElementById("admin-box").style.display = "block";
+    }
+
+    function checkStatus() {
+      fetch(SCRIPT_URL)
+        .then(res => res.json())
+        .then(data => {
+          if (data.winner && data.winner !== "Pending...") {
+            document.getElementById("entry-box").style.display = "none";
+            document.getElementById("winner-box").style.display = "block";
+            document.getElementById("winner-name").textContent = data.winner;
+          } else {
+            document.getElementById("entry-box").style.display = "block";
+            document.getElementById("winner-box").style.display = "none";
+          }
+        });
+    }
+
+    checkStatus();
 
     // Submit a new name
     document.getElementById("name-form").addEventListener("submit", function(e) {
@@ -56,6 +80,31 @@
         .then(text => {
           status.textContent = text === "Closed" ? "Entries are now closed!" : "You're entered!";
           document.getElementById("name-input").value = "";
+          btn.disabled = false;
+        });
+    });
+
+    // Reset the draw
+    document.getElementById("reset-btn").addEventListener("click", function() {
+      const btn = this;
+      const adminStatus = document.getElementById("admin-status");
+      btn.disabled = true;
+      adminStatus.textContent = "Resetting...";
+
+      const formData = new URLSearchParams();
+      formData.append("action", "reset");
+      formData.append("password", adminPassword);
+      formData.append("clearNames", document.getElementById("clear-names").checked);
+
+      fetch(SCRIPT_URL, { method: "POST", body: formData })
+        .then(res => res.text())
+        .then(text => {
+          if (text === "ResetComplete") {
+            adminStatus.textContent = "Draw reset!";
+            checkStatus();
+          } else {
+            adminStatus.textContent = "Wrong admin password.";
+          }
           btn.disabled = false;
         });
     });
