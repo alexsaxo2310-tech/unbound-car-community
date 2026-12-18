@@ -5,20 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Name Draw</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 400px; margin: 50px auto; text-align: center; padding: 0 20px; }
-    input[type="text"], button { padding: 10px; font-size: 16px; width: 100%; margin-top: 10px; box-sizing: border-box; }
-    button { background: #2ea44f; color: white; border: none; border-radius: 6px; cursor: pointer; }
-    #winner-box { display: none; padding: 20px; background: #f0f8ff; border-radius: 8px; border: 2px solid #0969da; }
+    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 40px auto; text-align: center; padding: 0 20px; color: #24292f; }
+    input[type="text"], button { padding: 12px; font-size: 16px; width: 100%; margin-top: 10px; box-sizing: border-box; border-radius: 6px; }
+    input[type="text"] { border: 1px solid #d0d7de; }
+    button { background: #2ea44f; color: white; border: none; font-weight: 600; cursor: pointer; }
+    button:disabled { background: #94d3a2; }
+    #countdown-box { background: #f6f8fa; border: 1px solid #d0d7de; padding: 12px; border-radius: 8px; margin-bottom: 20px; }
+    #countdown { font-size: 20px; font-weight: bold; color: #0969da; margin-top: 4px; }
+    #winner-box { display: none; padding: 20px; background: #ddf4ff; border-radius: 8px; border: 2px solid #0969da; margin-bottom: 20px; }
+    #history-box { margin-top: 35px; text-align: left; border-top: 1px solid #d0d7de; padding-top: 20px; }
+    #history-list { list-style: none; padding: 0; margin: 0; }
+    #history-list li { padding: 8px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; font-size: 14px; }
+    .hist-date { color: #57606a; }
     #admin-box { display: none; margin-top: 30px; padding: 15px; border: 1px dashed #888; border-radius: 8px; background: #fafafa; }
     .reset-btn { background: #cf222e; }
   </style>
 </head>
 <body>
+
+  <div id="countdown-box">
+    <div>Next Draw In:</div>
+    <div id="countdown">Loading timer...</div>
+  </div>
+
   <div id="entry-box">
     <h2>Enter the Draw</h2>
     <form id="name-form">
       <input type="text" id="name-input" placeholder="Enter your name" required>
-      <button type="submit" id="submit-btn">Submit Name</button>
+      <input type="text" id="insta-input" placeholder="Instagram tag (e.g. @username)" required>
+      <button type="submit" id="submit-btn">Submit Entry</button>
     </form>
     <p id="status"></p>
   </div>
@@ -26,6 +41,11 @@
   <div id="winner-box">
     <h2>🎉 The Winner Is:</h2>
     <h1 id="winner-name"></h1>
+  </div>
+
+  <div id="history-box" style="display: none;">
+    <h3>Past Winners</h3>
+    <ul id="history-list"></ul>
   </div>
 
   <!-- Hidden unless ?admin=YOUR_PASSWORD is in the URL -->
@@ -40,6 +60,9 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzNjxBeRa9O0u_EwYjYP6lhBBRNCJ9CjzxtjA0IB6Nqq2_RQNXKuO9qa378boI8JUZF/exec";
+    // Set your next draw date/time below (Format: YYYY-MM-DDTHH:MM:SS)
+    const NEXT_DRAW_DATE = "2026-12-25T18:00:00";
+
     const urlParams = new URLSearchParams(window.location.search);
     const adminPassword = urlParams.get("admin");
 
@@ -47,24 +70,62 @@
       document.getElementById("admin-box").style.display = "block";
     }
 
-    function checkStatus() {
+    // Live Countdown Timer
+    function updateCountdown() {
+      const target = new Date(NEXT_DRAW_DATE).getTime();
+      const now = new Date().getTime();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").textContent = "Draw time reached!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").textContent =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Load Winner & Past Winners History
+    function loadPageData() {
       fetch(SCRIPT_URL)
         .then(res => res.json())
         .then(data => {
           if (data.winner && data.winner !== "Pending...") {
             document.getElementById("entry-box").style.display = "none";
+            document.getElementById("countdown-box").style.display = "none";
             document.getElementById("winner-box").style.display = "block";
             document.getElementById("winner-name").textContent = data.winner;
           } else {
             document.getElementById("entry-box").style.display = "block";
+            document.getElementById("countdown-box").style.display = "block";
             document.getElementById("winner-box").style.display = "none";
+          }
+
+          // Render past winners
+          const historyList = document.getElementById("history-list");
+          historyList.innerHTML = "";
+          if (data.history && data.history.length > 0) {
+            document.getElementById("history-box").style.display = "block";
+            data.history.forEach(item => {
+              const li = document.createElement("li");
+              const tagText = item.instagram ? ` (${item.instagram})` : "";
+              li.innerHTML = `<span><strong>${item.name}</strong>${tagText}</span><span class="hist-date">${item.date}</span>`;
+              historyList.appendChild(li);
+            });
           }
         });
     }
 
-    checkStatus();
+    loadPageData();
 
-    // Submit a new name
+    // Submit a new entry
     document.getElementById("name-form").addEventListener("submit", function(e) {
       e.preventDefault();
       const btn = document.getElementById("submit-btn");
@@ -74,12 +135,14 @@
 
       const formData = new URLSearchParams();
       formData.append("name", document.getElementById("name-input").value);
+      formData.append("instagram", document.getElementById("insta-input").value);
 
       fetch(SCRIPT_URL, { method: "POST", body: formData })
         .then(res => res.text())
         .then(text => {
           status.textContent = text === "Closed" ? "Entries are now closed!" : "You're entered!";
           document.getElementById("name-input").value = "";
+          document.getElementById("insta-input").value = "";
           btn.disabled = false;
         });
     });
@@ -100,8 +163,8 @@
         .then(res => res.text())
         .then(text => {
           if (text === "ResetComplete") {
-            adminStatus.textContent = "Draw reset!";
-            checkStatus();
+            adminStatus.textContent = "Draw reset! Update NEXT_DRAW_DATE in index.html for the new timer.";
+            loadPageData();
           } else {
             adminStatus.textContent = "Wrong admin password.";
           }
