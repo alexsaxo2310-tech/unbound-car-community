@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Name Draw</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 400px; margin: 50px auto; text-align: center; padding: 0 20px; }
+    input, button { padding: 10px; font-size: 16px; width: 100%; margin-top: 10px; box-sizing: border-box; }
+    button { background: #2ea44f; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    #winner-box { display: none; padding: 20px; background: #f0f8ff; border-radius: 8px; border: 2px solid #0969da; }
+  </style>
+</head>
+<body>
+  <div id="entry-box">
+    <h2>Enter the Draw</h2>
+    <form id="name-form">
+      <input type="text" id="name-input" placeholder="Enter your name" required>
+      <button type="submit" id="submit-btn">Submit Name</button>
+    </form>
+    <p id="status"></p>
+  </div>
+
+  <div id="winner-box">
+    <h2>🎉 The Winner Is:</h2>
+    <h1 id="winner-name"></h1>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzNjxBeRa9O0u_EwYjYP6lhBBRNCJ9CjzxtjA0IB6Nqq2_RQNXKuO9qa378boI8JUZF/exec";
+
+    // Check if a winner has been picked when the page loads
+    fetch(SCRIPT_URL)
+      .then(res => res.json())
+      .then(data => {
+        if (data.winner && data.winner !== "Pending...") {
+          document.getElementById("entry-box").style.display = "none";
+          document.getElementById("winner-box").style.display = "block";
+          document.getElementById("winner-name").textContent = data.winner;
+        }
+      });
+
+    // Submit a new name
+    document.getElementById("name-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submit-btn");
+      const status = document.getElementById("status");
+      btn.disabled = true;
+      status.textContent = "Submitting...";
+
+      const formData = new URLSearchParams();
+      formData.append("name", document.getElementById("name-input").value);
+
+      fetch(SCRIPT_URL, { method: "POST", body: formData })
+        .then(res => res.text())
+        .then(text => {
+          status.textContent = text === "Closed" ? "Entries are now closed!" : "You're entered!";
+          document.getElementById("name-input").value = "";
+          btn.disabled = false;
+        });
+    });
+  </script>
+</body>
+</html>
