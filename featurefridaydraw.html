@@ -3,64 +3,274 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Name Draw</title>
+  <meta name="description" content="Enter the Unbound Feature Friday draw">
+  <title>Feature Friday Draw — Unbound</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 40px auto; text-align: center; padding: 0 20px; color: #24292f; }
-    input[type="text"], button { padding: 12px; font-size: 16px; width: 100%; margin-top: 10px; box-sizing: border-box; border-radius: 6px; }
-    input[type="text"] { border: 1px solid #d0d7de; }
-    button { background: #2ea44f; color: white; border: none; font-weight: 600; cursor: pointer; }
-    button:disabled { background: #94d3a2; }
-    #countdown-box { background: #f6f8fa; border: 1px solid #d0d7de; padding: 12px; border-radius: 8px; margin-bottom: 20px; }
-    #countdown { font-size: 20px; font-weight: bold; color: #0969da; margin-top: 4px; }
-    #winner-box { display: none; padding: 20px; background: #ddf4ff; border-radius: 8px; border: 2px solid #0969da; margin-bottom: 20px; }
-    #history-box { margin-top: 35px; text-align: left; border-top: 1px solid #d0d7de; padding-top: 20px; }
-    #history-list { list-style: none; padding: 0; margin: 0; }
-    #history-list li { padding: 8px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; font-size: 14px; }
-    .hist-date { color: #57606a; }
-    #admin-box { display: none; margin-top: 30px; padding: 15px; border: 1px dashed #888; border-radius: 8px; background: #fafafa; }
-    .reset-btn { background: #cf222e; }
+    .feature-draw {
+      padding-top: 150px;
+      padding-bottom: 90px;
+    }
+
+    .draw-heading {
+      margin: 45px auto 50px;
+    }
+
+    .draw-heading p {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    .draw-panels {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .draw-panel {
+      border: 1px solid #222;
+      background: #0d0d0d;
+      padding: 28px;
+    }
+
+    .draw-panel h3 {
+      font-size: 35px;
+      line-height: .95;
+      margin: 0 0 20px;
+    }
+
+    #countdown-box > div:first-child,
+    .draw-note {
+      color: #888;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    #countdown {
+      color: #f5f5f5;
+      font: 700 clamp(28px, 4vw, 42px) "Barlow Condensed", Impact, sans-serif;
+      margin-top: 10px;
+    }
+
+    #name-form input[type="text"] {
+      display: block;
+      width: 100%;
+      margin: 0 0 12px;
+      padding: 14px;
+      border: 1px solid #333;
+      border-radius: 0;
+      background: #080808;
+      color: #f5f5f5;
+      font: 14px Inter, Arial, sans-serif;
+    }
+
+    #name-form input[type="text"]:focus {
+      outline: 1px solid #888;
+      outline-offset: 1px;
+    }
+
+    #name-form button,
+    .reset-btn {
+      width: auto;
+      margin-top: 4px;
+      padding: 15px 20px;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      color: #000;
+      font: 800 10px Inter, Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    #name-form button:disabled,
+    .reset-btn:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    #status,
+    #admin-status {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    #winner-box {
+      display: none;
+      border: 1px solid #555;
+      background: #111;
+      padding: 28px;
+      text-align: center;
+    }
+
+    #winner-box h2 {
+      color: #888;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    #winner-name {
+      margin: 10px 0 0;
+      font: 700 clamp(40px, 7vw, 76px) "Barlow Condensed", Impact, sans-serif;
+    }
+
+    #history-box {
+      margin-top: 35px;
+      padding-top: 24px;
+      border-top: 1px solid #222;
+    }
+
+    #history-box h3,
+    #admin-box h3 {
+      font-size: 30px;
+      margin: 0 0 16px;
+    }
+
+    #history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #history-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid #222;
+      color: #bbb;
+      font-size: 13px;
+    }
+
+    .hist-date {
+      color: #777;
+      white-space: nowrap;
+    }
+
+    #admin-box {
+      margin-top: 35px;
+      padding: 24px;
+      border: 1px dashed #555;
+      background: #0d0d0d;
+    }
+
+    #admin-box label {
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .reset-btn {
+      display: block;
+      margin-top: 16px;
+      background: #333;
+      color: #fff;
+    }
+
+    @media (max-width: 850px) {
+      .feature-draw {
+        padding-top: 125px;
+      }
+
+      .draw-panels {
+        grid-template-columns: 1fr;
+      }
+
+      .draw-heading {
+        display: block;
+      }
+
+      .draw-heading h2 {
+        font-size: 60px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .draw-panel {
+        padding: 22px;
+      }
+
+      #history-list li {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="topline"></div>
+  <header>
+    <a href="index.html" class="logo"><img src="unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/index.html">Home</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/gallery.html">Gallery</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/merch.html">Merch</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/whatsapp.html">Whatsapp Community</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/meetsandevents.html">Meets & Events</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/waxisdead.html">Wax is Dead®</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/photographers.html">Photographers</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/hotspots.html">Hot Spots</a>
+    </nav>
+  </header>
 
-  <div id="countdown-box">
-    <div>Next Draw In:</div>
-    <div id="countdown">Loading timer...</div>
-  </div>
+  <section class="section dark feature-draw">
+    <div class="label">FEATURE FRIDAY</div>
+    <div class="section-head draw-heading">
+      <div>
+        <h2>FEATURE<br><em>FRIDAY DRAW.</em></h2>
+        <p>Enter the draw and check back to see who wins.</p>
+      </div>
+    </div>
 
-  <div id="entry-box">
-    <h2>Enter the Draw</h2>
-    <form id="name-form">
-      <input type="text" id="name-input" placeholder="Enter your name" required>
-      <input type="text" id="insta-input" placeholder="Instagram tag (e.g. @username)" required>
-      <button type="submit" id="submit-btn">Submit Entry</button>
-    </form>
-    <p id="status"></p>
-  </div>
+    <div class="draw-panels">
+      <div id="countdown-box" class="draw-panel">
+        <div>Next Draw In</div>
+        <div id="countdown">Loading timer...</div>
+      </div>
 
-  <div id="winner-box">
-    <h2>🎉 The Winner Is:</h2>
-    <h1 id="winner-name"></h1>
-  </div>
+      <div id="entry-box" class="draw-panel">
+        <h3>Enter the Draw</h3>
+        <form id="name-form">
+          <input type="text" id="name-input" placeholder="Enter your name" required>
+          <input type="text" id="insta-input" placeholder="Instagram tag (e.g. @username)" required>
+          <button type="submit" id="submit-btn">Submit Entry</button>
+        </form>
+        <p id="status" aria-live="polite"></p>
+      </div>
+    </div>
 
-  <div id="history-box" style="display: none;">
-    <h3>Past Winners</h3>
-    <ul id="history-list"></ul>
-  </div>
+    <div id="winner-box">
+      <h2>The Winner Is</h2>
+      <h1 id="winner-name"></h1>
+    </div>
 
-  <!-- Hidden unless ?admin=YOUR_PASSWORD is in the URL -->
-  <div id="admin-box">
-    <h3>Admin Controls</h3>
-    <label>
-      <input type="checkbox" id="clear-names" checked> Clear previous entries
-    </label>
-    <button class="reset-btn" id="reset-btn">Start New Round</button>
-    <p id="admin-status"></p>
-  </div>
+    <div id="history-box" style="display: none;">
+      <h3>Past Winners</h3>
+      <ul id="history-list"></ul>
+    </div>
 
+    <div id="admin-box" style="display: none;">
+      <h3>Admin Controls</h3>
+      <label>
+        <input type="checkbox" id="clear-names" checked> Clear previous entries
+      </label>
+      <button class="reset-btn" id="reset-btn">Start New Round</button>
+      <p id="admin-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer><img src="unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzNjxBeRa9O0u_EwYjYP6lhBBRNCJ9CjzxtjA0IB6Nqq2_RQNXKuO9qa378boI8JUZF/exec";
-    // Set your next draw date/time below (Format: YYYY-MM-DDTHH:MM:SS)
     const NEXT_DRAW_DATE = "2026-12-25T18:00:00";
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -70,7 +280,6 @@
       document.getElementById("admin-box").style.display = "block";
     }
 
-    // Live Countdown Timer
     function updateCountdown() {
       const target = new Date(NEXT_DRAW_DATE).getTime();
       const now = new Date().getTime();
@@ -92,7 +301,6 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // Load Winner & Past Winners History
     function loadPageData() {
       fetch(SCRIPT_URL)
         .then(res => res.json())
@@ -108,7 +316,6 @@
             document.getElementById("winner-box").style.display = "none";
           }
 
-          // Render past winners
           const historyList = document.getElementById("history-list");
           historyList.innerHTML = "";
           if (data.history && data.history.length > 0) {
@@ -125,7 +332,6 @@
 
     loadPageData();
 
-    // Submit a new entry
     document.getElementById("name-form").addEventListener("submit", function(e) {
       e.preventDefault();
       const btn = document.getElementById("submit-btn");
@@ -147,7 +353,6 @@
         });
     });
 
-    // Reset the draw
     document.getElementById("reset-btn").addEventListener("click", function() {
       const btn = this;
       const adminStatus = document.getElementById("admin-status");
@@ -163,7 +368,7 @@
         .then(res => res.text())
         .then(text => {
           if (text === "ResetComplete") {
-            adminStatus.textContent = "Draw reset! Update NEXT_DRAW_DATE in index.html for the new timer.";
+            adminStatus.textContent = "Draw reset! Update NEXT_DRAW_DATE in featurefridaydraw.html for the new timer.";
             loadPageData();
           } else {
             adminStatus.textContent = "Wrong admin password.";
@@ -172,5 +377,6 @@
         });
     });
   </script>
+  <script src="script.js"></script>
 </body>
 </html>
