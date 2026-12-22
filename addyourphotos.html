@@ -176,7 +176,7 @@
             failedFiles.push(file.name);
           }
         } catch (error) {
-          failedFiles.push(file.name);
+          failedFiles.push(`${file.name} (${error.message})`);
         }
 
         progressBar.value = i + 1;
