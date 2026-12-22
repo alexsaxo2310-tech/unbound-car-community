@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Profile</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #111; color: #fff; text-align: center; }
+    img { width: 100%; max-width: 350px; border-radius: 10px; margin: 10px 0; border: 2px solid #333; }
+    .btn { display: inline-block; margin-top: 20px; padding: 12px 24px; background: #e63946; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div id="profile-container">Loading member profile...</div>
+
+  <script src="app.js"></script>
+  <script>
+    const memberId = new URLSearchParams(window.location.search).get('id');
+
+    fetch(API_URL)
+      .then(res => res.json())
+      .then(data => {
+        const member = data.members.find(m => m.id === memberId);
+        const container = document.getElementById('profile-container');
+        if (!member) {
+          container.innerHTML = '<h2>Member not found.</h2><a href="index.html" class="btn">Back Home</a>';
+          return;
+        }
+        const igClean = member.instagram.replace('@', '');
+        container.innerHTML = `
+          <h1>${member.name}</h1>
+          <p><a href="https://instagram.com{igClean}" target="_blank" style="color: #4ea8de; font-size: 1.2em;">${member.instagram}</a></p>
+          <h3>Driver</h3>
+          <img src="${member.faceUrl}" alt="Driver Face">
+          <h3>Ride</h3>
+          <img src="${member.carUrl}" alt="Driver Car">
+          <br>
+          <a href="/guesswhocargame/gamelobby.html" class="btn">Back to Leaderboard</a>
+        `;
+      });
+  </script>
+</body>
+</html>
