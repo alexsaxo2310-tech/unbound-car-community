@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Club - Guess Who</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #111; color: #fff; }
+    .btn { display: inline-block; padding: 12px 24px; background: #e63946; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-right: 10px; }
+    .btn.secondary { background: #457b9d; }
+    .card { background: #1e1e1e; padding: 20px; border-radius: 8px; margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid #333; }
+    .winner-badge { background: #ffb703; color: #000; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.85em; }
+  </style>
+</head>
+<body>
+  <h1>🏎️ Guess The Driver</h1>
+  <div>
+    <a href="play.html" class="btn">Play Game</a>
+    <a href="contribute.html" class="btn secondary">Contribute Your Car</a>
+  </div>
+
+  <div class="card">
+    <h2>🏆 Previous Winners</h2>
+    <div id="winners-list">Loading winners...</div>
+  </div>
+
+  <div class="card">
+    <h2>📊 Live Leaderboard</h2>
+    <table>
+      <thead><tr><th>Rank</th><th>Player</th><th>Instagram</th><th>Score</th></tr></thead>
+      <tbody id="leaderboard-body"><tr><td colspan="4">Loading scores...</td></tr></tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    fetch(API_URL)
+      .then(res => res.json())
+      .then(data => {
+        // Render Winners
+        const winnersDiv = document.getElementById('winners-list');
+        winnersDiv.innerHTML = data.winners.length 
+          ? data.winners.map(w => `<p><span class="winner-badge">${w.period}</span> <strong>${w.name}</strong> (${w.instagram}) — ${w.score} pts</p>`).join('')
+          : '<p>No past winners recorded yet.</p>';
+
+        // Render Leaderboard
+        const lbBody = document.getElementById('leaderboard-body');
+        lbBody.innerHTML = data.leaderboard.length
+          ? data.leaderboard.slice(0, 15).map((p, i) => `<tr><td>#${i + 1}</td><td>${p.name}</td><td>${p.instagram}</td><td><strong>${p.score}</strong></td></tr>`).join('')
+          : '<tr><td colspan="4">No scores yet. Be the first to play!</td></tr>';
+      });
+  </script>
+</body>
+</html>
