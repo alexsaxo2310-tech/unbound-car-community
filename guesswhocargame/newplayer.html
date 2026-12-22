@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contribute - Guess The Driver</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 500px; margin: 0 auto; padding: 20px; background: #111; color: #fff; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input { width: 100%; padding: 10px; margin-top: 5px; border-radius: 5px; border: 1px solid #444; background: #222; color: #fff; box-sizing: border-box; }
+    button { margin-top: 20px; width: 100%; padding: 12px; background: #2a9d8f; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    button:disabled { background: #555; }
+  </style>
+</head>
+<body>
+  <a href="index.html" style="color: #aaa;">← Back to Lobby</a>
+  <h1>Join the Game Roster</h1>
+  <form id="contribute-form">
+    <label>Your Name</label>
+    <input type="text" id="name" required placeholder="e.g. Alex">
+
+    <label>Instagram Handle</label>
+    <input type="text" id="instagram" required placeholder="e.g. @alex_drives">
+
+    <label>Photo of Your Face</label>
+    <input type="file" id="facePhoto" accept="image/*" required>
+
+    <label>Photo of Your Car</label>
+    <input type="file" id="carPhoto" accept="image/*" required>
+
+    <button type="submit" id="submit-btn">Upload & Create My Page</button>
+  </form>
+  <p id="status"></p>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('contribute-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const status = document.getElementById('status');
+      btn.disabled = true;
+      status.innerText = 'Compressing and uploading photos... please wait.';
+
+      const faceBase64 = await compressImage(document.getElementById('facePhoto').files[0]);
+      const carBase64 = await compressImage(document.getElementById('carPhoto').files[0]);
+
+      const payload = {
+        action: 'contribute',
+        name: document.getElementById('name').value,
+        instagram: document.getElementById('instagram').value,
+        faceBase64,
+        carBase64
+      };
+
+      fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === 'success') {
+          window.location.href = `profile.html?id=${data.id}`;
+        }
+      })
+      .catch(() => {
+        status.innerText = 'Upload failed. Please try again.';
+        btn.disabled = false;
+      });
+    });
+  </script>
+</body>
+</html>
