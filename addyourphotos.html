@@ -3,67 +3,159 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Upload Photos</title>
+  <meta name="description" content="Upload photos to the Unbound car community gallery">
+  <title>Upload Photos — Unbound</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 480px;
-      margin: 60px auto;
-      padding: 20px;
-      text-align: center;
-      color: #333;
+    .upload-section {
+      padding-top: 150px;
+      padding-bottom: 90px;
     }
-    .upload-box {
-      border: 2px dashed #ccc;
-      border-radius: 12px;
-      padding: 40px 20px;
-      margin-bottom: 20px;
-      background: #fafafa;
+
+    .upload-heading {
+      margin: 45px auto 50px;
     }
+
+    .upload-heading p {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    .upload-card {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px;
+      border: 1px solid #222;
+      background: #0d0d0d;
+    }
+
+    .upload-card p {
+      margin: 0 0 22px;
+      color: #888;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
     input[type="file"] {
-      margin-bottom: 20px;
-      max-width: 100%;
+      display: block;
+      width: 100%;
+      margin-bottom: 18px;
+      padding: 13px;
+      border: 1px solid #333;
+      background: #080808;
+      color: #aaa;
+      font: 13px Inter, Arial, sans-serif;
     }
-    button {
-      background-color: #0066cc;
-      color: white;
-      border: none;
-      padding: 12px 24px;
-      font-size: 16px;
-      border-radius: 6px;
+
+    input[type="file"]::file-selector-button {
+      margin-right: 14px;
+      padding: 10px 12px;
+      border: 0;
+      background: #222;
+      color: #f5f5f5;
+      font: 700 10px Inter, Arial, sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
       cursor: pointer;
     }
-    button:disabled {
-      background-color: #99c2eb;
-      cursor: not-allowed;
+
+    #uploadBtn {
+      width: auto;
+      padding: 15px 20px;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      color: #000;
+      font: 800 10px Inter, Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
     }
+
+    #uploadBtn:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
     #status {
+      min-height: 22px;
       margin-top: 20px;
-      font-weight: 500;
-      line-height: 1.5;
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
     }
+
     progress {
-      width: 100%;
-      height: 12px;
-      margin-top: 15px;
       display: none;
+      width: 100%;
+      height: 8px;
+      margin-top: 20px;
+      accent-color: #fff;
+    }
+
+    @media (max-width: 850px) {
+      .upload-section {
+        padding-top: 125px;
+      }
+
+      .upload-heading {
+        display: block;
+      }
+
+      .upload-heading h2 {
+        font-size: 60px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .upload-card {
+        padding: 22px;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="topline"></div>
+  <header>
+    <a href="index.html" class="logo"><img src="unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/index.html">Home</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/gallery.html">Gallery</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/merch.html">Merch</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/whatsapp.html">Whatsapp Community</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/meetsandevents.html">Meets &amp; Events</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/waxisdead.html">Wax is Dead®</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/photographers.html">Photographers</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/hotspots.html">Hot Spots</a>
+    </nav>
+  </header>
 
-  <h2>Upload Photos</h2>
-  <p>Select one or more images to upload directly to our shared folder.</p>
+  <section class="section dark upload-section">
+    <div class="label">COMMUNITY</div>
+    <div class="section-head upload-heading">
+      <div>
+        <h2>UPLOAD<br><em>YOUR PHOTOS.</em></h2>
+        <p>Select one or more images to upload directly to our shared folder.</p>
+      </div>
+    </div>
 
-  <div class="upload-box">
-    <!-- Added 'multiple' attribute below -->
-    <input type="file" id="fileInput" accept="image/*" multiple><br>
-    <button id="uploadBtn" onclick="uploadFiles()">Upload Photos</button>
-    <progress id="progressBar" value="0" max="100"></progress>
-  </div>
+    <div class="upload-card">
+      <p>Share your photos with the Unbound community. You can select multiple images at once.</p>
+      <input type="file" id="fileInput" accept="image/*" multiple>
+      <button id="uploadBtn" onclick="uploadFiles()">Upload Photos</button>
+      <progress id="progressBar" value="0" max="100"></progress>
+      <div id="status" aria-live="polite"></div>
+    </div>
+  </section>
 
-  <div id="status"></div>
-
+  <footer><img src="unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
   <script>
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxkhThxHLvzC1eKjO-EqIJF8Fnd-a0mDtD651B6AyWgVpordP3Ste4hPc6CAA8yB4UYEg/exec';
 
@@ -86,7 +178,7 @@
 
       if (files.length === 0) {
         statusDiv.textContent = 'Please select at least one image first.';
-        statusDiv.style.color = '#d93025';
+        statusDiv.style.color = '#ff6b6b';
         return;
       }
 
@@ -100,7 +192,7 @@
 
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-        statusDiv.style.color = '#333';
+        statusDiv.style.color = '#d7d7d7';
         statusDiv.textContent = `Uploading ${i + 1} of ${files.length}: ${file.name}...`;
 
         // Skip individual files over 25 MB
@@ -142,14 +234,14 @@
       fileInput.value = '';
 
       if (failedFiles.length === 0) {
-        statusDiv.style.color = '#188038';
+        statusDiv.style.color = '#b7e4c7';
         statusDiv.textContent = `Success! All ${successCount} photo(s) uploaded.`;
       } else {
-        statusDiv.style.color = '#d93025';
+        statusDiv.style.color = '#ff6b6b';
         statusDiv.innerHTML = `Uploaded ${successCount} of ${files.length} photo(s).<br>Failed: ${failedFiles.join(', ')}`;
       }
     }
   </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
