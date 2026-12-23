@@ -3,19 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contribute - Guess The Driver</title>
+  <title>New Player - Guess The Driver</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 500px; margin: 0 auto; padding: 20px; background: #111; color: #fff; }
     label { display: block; margin-top: 15px; font-weight: bold; }
     input { width: 100%; padding: 10px; margin-top: 5px; border-radius: 5px; border: 1px solid #444; background: #222; color: #fff; box-sizing: border-box; }
     button { margin-top: 20px; width: 100%; padding: 12px; background: #2a9d8f; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
-    button:disabled { background: #555; }
+    button:disabled { background: #555; cursor: not-allowed; }
+    
+    #status-container { display: none; margin-top: 20px; background: #1e1e1e; padding: 15px; border-radius: 8px; border: 1px solid #333; }
+    .progress-track { width: 100%; height: 12px; background: #333; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
+    .progress-fill { height: 100%; width: 0%; background: #2a9d8f; transition: width 0.4s ease; }
+    .progress-fill.error { background: #e63946; }
+    #status-text { font-size: 0.95em; margin: 0; color: #ddd; word-break: break-word; }
   </style>
 </head>
 <body>
   <a href="gamelobby.html" style="color: #aaa;">← Back to Lobby</a>
   <h1>Join the Game Roster</h1>
-  <form id="contribute-form">
+  
+  <div id="contribute-form">
     <label>Your Name</label>
     <input type="text" id="name" required placeholder="e.g. Alex">
 
@@ -28,44 +35,118 @@
     <label>Photo of Your Car</label>
     <input type="file" id="carPhoto" accept="image/*" required>
 
-    <button type="submit" id="submit-btn">Upload & Create My Page</button>
-  </form>
-  <p id="status"></p>
+    <button type="button" id="submit-btn" onclick="handleUpload()">Upload & Create My Page</button>
+  </div>
 
-  <script src="app.js"></script>
+  <div id="status-container">
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-bar"></div>
+    </div>
+    <p id="status-text">Initializing...</p>
+  </div>
+
   <script>
-    document.getElementById('contribute-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('submit-btn');
-      const status = document.getElementById('status');
-      btn.disabled = true;
-      status.innerText = 'Compressing and uploading photos... please wait.';
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL INSIDE THE QUOTES BELOW:
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec';
 
-      const faceBase64 = await compressImage(document.getElementById('facePhoto').files[0]);
-      const carBase64 = await compressImage(document.getElementById('carPhoto').files[0]);
+    function updateStatus(percent, message, isError = false) {
+      const container = document.getElementById('status-container');
+      const bar = document.getElementById('progress-bar');
+      const text = document.getElementById('status-text');
+      
+      container.style.display = 'block';
+      bar.style.width = percent + '%';
+      bar.className = isError ? 'progress-fill error' : 'progress-fill';
+      text.innerText = message;
+    }
 
-      const payload = {
-        action: 'contribute',
-        name: document.getElementById('name').value,
-        instagram: document.getElementById('instagram').value,
-        faceBase64,
-        carBase64
-      };
-
-      fetch(https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec, {
-        method: 'POST',
-        body: JSON.stringify(payload)
-      })
-      .then(res => res.json())
-      .then(data => {
-        if (data.status === 'success') {
-          window.location.href = `profile.html?id=${data.id}`;
-        }
-      })
-      .catch(() => {
-        status.innerText = 'Upload failed. Please try again.';
-        btn.disabled = false;
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (e) => {
+          const img = new Image();
+          img.src = e.target.result;
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxWidth = 800;
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.8).split(',')[1]);
+          };
+          img.onerror = () => reject(new Error('Could not read image file.'));
+        };
+        reader.onerror = () => reject(new Error('File reader failed.'));
       });
+    }
+
+    async function handleUpload() {
+      const name = document.getElementById('name').value.trim();
+      const instagram = document.getElementById('instagram').value.trim();
+      const faceFile = document.getElementById('facePhoto').files[0];
+      const carFile = document.getElementById('carPhoto').files[0];
+
+      if (!name || !instagram || !faceFile || !carFile) {
+        updateStatus(100, 'Please fill in your name, Instagram, and select both photos.', true);
+        return;
+      }
+
+      if (API_URL.includes('https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec')) {
+        updateStatus(100, 'Setup Error: You forgot to paste your Web App URL into API_URL!', true);
+        return;
+      }
+
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+
+      try {
+        updateStatus(25, '1/3: Compressing face photo...');
+        const faceBase64 = await compressImage(faceFile);
+
+        updateStatus(50, '2/3: Compressing car photo...');
+        const carBase64 = await compressImage(carFile);
+
+        updateStatus(75, '3/3: Uploading to Google Drive & Sheets...');
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'contribute',
+            name: name,
+            instagram: instagram,
+            faceBase64: faceBase64,
+            carBase64: carBase64
+          })
+        });
+
+        const textResult = await response.text();
+        let data;
+        try {
+          data = JSON.parse(textResult);
+        } catch (parseErr) {
+          throw new Error('Google returned HTML instead of JSON. Check that "Who has access" is set to "Anyone" in your deployment.');
+        }
+
+        if (data.status === 'success') {
+          updateStatus(100, 'Success! Redirecting to your player page...');
+          setTimeout(() => {
+            window.location.href = `profile.html?id=${data.id}`;
+          }, 1200);
+        } else {
+          throw new Error(data.message || 'Unknown server error');
+        }
+      } catch (err) {
+        updateStatus(100, `Upload Failed: ${err.message}`, true);
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
+
     });
   </script>
 </body>
