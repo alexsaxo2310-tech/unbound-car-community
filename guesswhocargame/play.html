@@ -9,6 +9,7 @@
     .hidden { display: none; }
     input, select { width: 100%; padding: 10px; margin: 8px 0 16px; border-radius: 5px; background: #222; color: #fff; border: 1px solid #444; box-sizing: border-box; }
     button { padding: 12px 24px; background: #e63946; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; }
+    button:disabled { background: #555; cursor: not-allowed; }
     .face-img { width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 3px solid #e63946; display: block; margin: 0 auto 20px; }
     .car-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
     .car-option { border: 3px solid transparent; border-radius: 8px; cursor: pointer; overflow: hidden; }
@@ -26,7 +27,7 @@
       <input type="text" id="playerName" required>
       <label>Your Instagram Tag</label>
       <input type="text" id="playerIg" required placeholder="@yourhandle">
-      <button type="submit">Start Game</button>
+      <button type="submit" id="start-btn" disabled>Loading Drivers...</button>
     </form>
   </div>
 
@@ -51,8 +52,9 @@
     <button id="submit-guess-btn">Submit Guess</button>
   </div>
 
-  <script src="app.js"></script>
   <script>
+    const API_URL = 'https://google.com';
+    
     let allMembers = [];
     let gameQueue = [];
     let currentIndex = 0;
@@ -60,21 +62,31 @@
     let selectedCarUrl = null;
     let player = {};
 
+    const startBtn = document.getElementById('start-btn');
+
     // Fetch game data on load
-    fetch(https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec).then(res => res.json()).then(data => {
-      allMembers = data.members;
-    });
+    fetch(API_URL)
+      .then(res => res.json())
+      .then(data => {
+        allMembers = data.members || [];
+        startBtn.disabled = false;
+        startBtn.innerText = 'Start Game';
+      })
+      .catch(err => {
+        startBtn.innerText = 'Error Loading Data';
+        alert('Could not load game data: ' + err.message);
+      });
 
     // Handle Player Gate
     document.getElementById('player-form').addEventListener('submit', (e) => {
       e.preventDefault();
       if (allMembers.length < 3) {
-        alert('At least 3 members must contribute before the game can be played!');
+        alert(`At least 3 members must contribute before the game can be played! (Currently have ${allMembers.length})`);
         return;
       }
       player = {
-        name: document.getElementById('playerName').value,
-        instagram: document.getElementById('playerIg').value
+        name: document.getElementById('playerName').value.trim(),
+        instagram: document.getElementById('playerIg').value.trim()
       };
       // Shuffle members and play up to 5 rounds
       gameQueue = [...allMembers].sort(() => 0.5 - Math.random()).slice(0, 5);
@@ -152,8 +164,9 @@
 
     function endGame() {
       document.getElementById('game-screen').innerHTML = `<h2>Game Over! Final Score: ${score}</h2><p>Saving score to leaderboard...</p>`;
-      fetch(https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec, {
+      fetch(API_URL, {
         method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           action: 'saveScore',
           name: player.name,
@@ -161,7 +174,7 @@
           score: score
         })
       }).then(() => {
-        window.location.href = 'index.html';
+        window.location.href = 'gamelobby.html';
       });
     }
   </script>
