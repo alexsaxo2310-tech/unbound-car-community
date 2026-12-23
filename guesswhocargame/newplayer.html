@@ -46,7 +46,6 @@
   </div>
 
   <script>
-    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL INSIDE THE QUOTES BELOW:
     const API_URL = 'https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec';
 
     function updateStatus(percent, message, isError = false) {
@@ -94,11 +93,6 @@
         return;
       }
 
-      if (API_URL.includes('https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec')) {
-        updateStatus(100, 'Setup Error: You forgot to paste your Web App URL into API_URL!', true);
-        return;
-      }
-
       const btn = document.getElementById('submit-btn');
       btn.disabled = true;
 
@@ -143,11 +137,6 @@
         btn.disabled = false;
       }
     }
-  </script>
-</body>
-</html>
-
-    });
   </script>
 </body>
 </html>
