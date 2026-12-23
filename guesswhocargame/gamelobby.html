@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Car Club - Guess Who</title>
+  <meta name="description" content="UNBOUND Guess the Driver leaderboard and monthly winners">
+  <title>GUESS THE DRIVER — UNBOUND UK Car Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #111; color: #fff; }
+    .lobby-content { max-width: 800px; margin: 0 auto; padding: 130px 20px 60px; }
     .btn { display: inline-block; padding: 12px 24px; background: #e63946; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-right: 10px; }
     .btn.secondary { background: #457b9d; }
     .card { background: #1e1e1e; padding: 20px; border-radius: 8px; margin-top: 20px; }
@@ -14,35 +19,59 @@
     .winner-badge { background: #ffb703; color: #000; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.85em; margin-right: 6px; }
     .countdown-box { background: linear-gradient(135deg, #1d3557, #2a9d8f); padding: 16px 20px; border-radius: 8px; margin-top: 20px; text-align: center; }
     .countdown-timer { font-size: 1.5em; font-weight: bold; letter-spacing: 1px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    @media(max-width:500px) {
+      .lobby-content { padding: 110px 16px 40px; }
+      table { display: block; overflow-x: auto; white-space: nowrap; }
+    }
   </style>
 </head>
 <body>
-  <h1>🏎️ Guess The Driver</h1>
-  <div>
-    <a href="play.html" class="btn">Play Game</a>
-    <a href="newplayer.html" class="btn secondary">Contribute Your Car</a>
-  </div>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/index.html">Home</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/gallery.html">Gallery</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/merch.html">Merch</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/whatsapp.html">Whatsapp Community</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/meetsandevents.html">Meets & Events</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/waxisdead.html">Wax is Dead®</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/photographers.html">Photographers</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/hotspots.html">Hot Spots</a>
+    </nav>
+  </header>
 
-  <!-- Live Monthly Countdown Banner -->
-  <div class="countdown-box">
-    <div style="font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;">⏳ Next Monthly Winner Crowned In</div>
-    <div class="countdown-timer" id="countdown">Calculating...</div>
-  </div>
+  <main class="lobby-content">
+    <h1>🏎️ Guess The Driver</h1>
+    <div>
+      <a href="play.html" class="btn">Play Game</a>
+      <a href="newplayer.html" class="btn secondary">Contribute Your Car</a>
+    </div>
 
-  <!-- Last 3 Previous Winners -->
-  <div class="card">
-    <h2>🏆 Previous Winners (Last 3 Months)</h2>
-    <div id="winners-list">Loading winners...</div>
-  </div>
+    <!-- Live Monthly Countdown Banner -->
+    <div class="countdown-box">
+      <div style="font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;">⏳ Next Monthly Winner Crowned In</div>
+      <div class="countdown-timer" id="countdown">Calculating...</div>
+    </div>
 
-  <!-- Live Monthly Leaderboard -->
-  <div class="card">
-    <h2>📊 This Month's Leaderboard</h2>
-    <table>
-      <thead><tr><th>Rank</th><th>Player</th><th>Instagram</th><th>Score</th><th>Time</th></tr></thead>
-      <tbody id="leaderboard-body"><tr><td colspan="5">Loading scores...</td></tr></tbody>
-    </table>
-  </div>
+    <!-- Last 3 Previous Winners -->
+    <div class="card">
+      <h2>🏆 Previous Winners (Last 3 Months)</h2>
+      <div id="winners-list">Loading winners...</div>
+    </div>
+
+    <!-- Live Monthly Leaderboard -->
+    <div class="card">
+      <h2>📊 This Month's Leaderboard</h2>
+      <table>
+        <thead><tr><th>Rank</th><th>Player</th><th>Instagram</th><th>Score</th><th>Time</th></tr></thead>
+        <tbody id="leaderboard-body"><tr><td colspan="5">Loading scores...</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer><img src="../unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec';
@@ -98,5 +127,6 @@
         document.getElementById('leaderboard-body').innerHTML = `<tr><td colspan="5">Error loading leaderboard: ${err.message}</td></tr>`;
       });
   </script>
+  <script src="../script.js"></script>
 </body>
 </html>
