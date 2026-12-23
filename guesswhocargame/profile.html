@@ -13,31 +13,38 @@
 <body>
   <div id="profile-container">Loading member profile...</div>
 
-  <script src="app.js"></script>
   <script>
+    const API_URL = 'https://google.com';
     const memberId = new URLSearchParams(window.location.search).get('id');
+    const container = document.getElementById('profile-container');
 
-    fetch(https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec)
-      .then(res => res.json())
-      .then(data => {
-        const member = data.members.find(m => m.id === memberId);
-        const container = document.getElementById('profile-container');
-        if (!member) {
-          container.innerHTML = '<h2>Member not found.</h2><a href="gamelobby.html" class="btn">Back Home</a>';
-          return;
-        }
-        const igClean = member.instagram.replace('@', '');
-        container.innerHTML = `
-          <h1>${member.name}</h1>
-          <p><a href="https://instagram.com{igClean}" target="_blank" style="color: #4ea8de; font-size: 1.2em;">${member.instagram}</a></p>
-          <h3>Driver</h3>
-          <img src="${member.faceUrl}" alt="Driver Face">
-          <h3>Ride</h3>
-          <img src="${member.carUrl}" alt="Driver Car">
-          <br>
-          <a href="gamelobby.html" class="btn">Back to Leaderboard</a>
-        `;
-      });
+    if (!memberId) {
+      container.innerHTML = '<h2>No member ID provided.</h2><a href="gamelobby.html" class="btn">Back to Lobby</a>';
+    } else {
+      fetch(API_URL)
+        .then(res => res.json())
+        .then(data => {
+          const member = data.members.find(m => m.id === memberId);
+          if (!member) {
+            container.innerHTML = '<h2>Member not found.</h2><a href="gamelobby.html" class="btn">Back to Lobby</a>';
+            return;
+          }
+          const igClean = member.instagram.replace('@', '');
+          container.innerHTML = `
+            <h1>${member.name}</h1>
+            <p><a href="https://instagram.com{igClean}" target="_blank" style="color: #4ea8de; font-size: 1.2em;">${member.instagram}</a></p>
+            <h3>Driver</h3>
+            <img src="${member.faceUrl}" alt="Driver Face">
+            <h3>Ride</h3>
+            <img src="${member.carUrl}" alt="Driver Car">
+            <br>
+            <a href="gamelobby.html" class="btn">Back to Lobby</a>
+          `;
+        })
+        .catch(err => {
+          container.innerHTML = `<h2>Error loading profile</h2><p>${err.message}</p><a href="gamelobby.html" class="btn">Back to Lobby</a>`;
+        });
+    }
   </script>
 </body>
 </html>
