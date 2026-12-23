@@ -17,7 +17,7 @@
   <script>
     const memberId = new URLSearchParams(window.location.search).get('id');
 
-    fetch(API_URL)
+    fetch(https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec)
       .then(res => res.json())
       .then(data => {
         const member = data.members.find(m => m.id === memberId);
@@ -35,7 +35,7 @@
           <h3>Ride</h3>
           <img src="${member.carUrl}" alt="Driver Car">
           <br>
-          <a href="/guesswhocargame/gamelobby.html" class="btn">Back to Leaderboard</a>
+          <a href="guesswhocargame/gamelobby.html" class="btn">Back to Leaderboard</a>
         `;
       });
   </script>
