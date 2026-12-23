@@ -23,7 +23,7 @@
         const member = data.members.find(m => m.id === memberId);
         const container = document.getElementById('profile-container');
         if (!member) {
-          container.innerHTML = '<h2>Member not found.</h2><a href="index.html" class="btn">Back Home</a>';
+          container.innerHTML = '<h2>Member not found.</h2><a href="gamelobby.html" class="btn">Back Home</a>';
           return;
         }
         const igClean = member.instagram.replace('@', '');
@@ -35,7 +35,7 @@
           <h3>Ride</h3>
           <img src="${member.carUrl}" alt="Driver Car">
           <br>
-          <a href="guesswhocargame/gamelobby.html" class="btn">Back to Leaderboard</a>
+          <a href="gamelobby.html" class="btn">Back to Leaderboard</a>
         `;
       });
   </script>
