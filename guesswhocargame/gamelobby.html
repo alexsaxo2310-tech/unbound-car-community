@@ -11,7 +11,9 @@
     .card { background: #1e1e1e; padding: 20px; border-radius: 8px; margin-top: 20px; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { padding: 10px; text-align: left; border-bottom: 1px solid #333; }
-    .winner-badge { background: #ffb703; color: #000; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.85em; }
+    .winner-badge { background: #ffb703; color: #000; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.85em; margin-right: 6px; }
+    .countdown-box { background: linear-gradient(135deg, #1d3557, #2a9d8f); padding: 16px 20px; border-radius: 8px; margin-top: 20px; text-align: center; }
+    .countdown-timer { font-size: 1.5em; font-weight: bold; letter-spacing: 1px; margin-top: 6px; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
@@ -21,13 +23,21 @@
     <a href="newplayer.html" class="btn secondary">Contribute Your Car</a>
   </div>
 
+  <!-- Live Monthly Countdown Banner -->
+  <div class="countdown-box">
+    <div style="font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;">⏳ Next Monthly Winner Crowned In</div>
+    <div class="countdown-timer" id="countdown">Calculating...</div>
+  </div>
+
+  <!-- Last 3 Previous Winners -->
   <div class="card">
-    <h2>🏆 Previous Winners</h2>
+    <h2>🏆 Previous Winners (Last 3 Months)</h2>
     <div id="winners-list">Loading winners...</div>
   </div>
 
+  <!-- Live Monthly Leaderboard -->
   <div class="card">
-    <h2>📊 Live Leaderboard</h2>
+    <h2>📊 This Month's Leaderboard</h2>
     <table>
       <thead><tr><th>Rank</th><th>Player</th><th>Instagram</th><th>Score</th></tr></thead>
       <tbody id="leaderboard-body"><tr><td colspan="4">Loading scores...</td></tr></tbody>
@@ -37,20 +47,47 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec';
 
+    // 1. Live Countdown to End of Current Month
+    function updateCountdown() {
+      const now = new Date();
+      // Midnight on the 1st of next month
+      const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0);
+      const diff = endOfMonth - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown').innerText = 'Crowning Winner Now... Refresh Soon!';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('countdown').innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 2. Fetch Winners (Last 3) & Live Leaderboard
     fetch(API_URL)
       .then(res => res.json())
       .then(data => {
-        // Render Winners
         const winnersDiv = document.getElementById('winners-list');
-        winnersDiv.innerHTML = data.winners && data.winners.length 
-          ? data.winners.map(w => `<p><span class="winner-badge">${w.period}</span> <strong>${w.name}</strong> (${w.instagram}) — ${w.score} pts</p>`).join('')
-          : '<p>No past winners recorded yet.</p>';
+        const recentWinners = (data.winners || []).slice(0, 3); // Keep only the 3 most recent winners
 
-        // Render Leaderboard
+        winnersDiv.innerHTML = recentWinners.length 
+          ? recentWinners.map((w, index) => `
+              <p>
+                <span class="winner-badge">${index === 0 ? '👑 ' + w.period : w.period}</span> 
+                <strong>${w.name}</strong> (${w.instagram}) — ${w.score} pts
+              </p>`).join('')
+          : '<p>No past winners recorded yet. Play now to become the first champion!</p>';
+
         const lbBody = document.getElementById('leaderboard-body');
         lbBody.innerHTML = data.leaderboard && data.leaderboard.length
           ? data.leaderboard.slice(0, 15).map((p, i) => `<tr><td>#${i + 1}</td><td>${p.name}</td><td>${p.instagram}</td><td><strong>${p.score}</strong></td></tr>`).join('')
-          : '<tr><td colspan="4">No scores yet. Be the first to play!</td></tr>';
+          : '<tr><td colspan="4">No scores yet this month. Be the first to play!</td></tr>';
       })
       .catch(err => {
         document.getElementById('winners-list').innerText = 'Error loading winners.';
