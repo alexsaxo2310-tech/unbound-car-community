@@ -3,35 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Members exclusive links">
-<title>Members exclusive links</title>
+<meta name="description" content="Useful links and activities for Unbound members">
+<title>Members Useful Links</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-  .whatsapp-section {
-    text-align: center;
-    padding: 1rem 2rem 4rem;
+  .member-links {
+    padding-top: 145px;
   }
 
-  .whatsapp-section h2 {
-    margin-bottom: 1.5rem;
-    font-size: 2.5rem;
+  .member-links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
   }
 
-  .whatsapp-section p {
-    max-width: 600px;
-    margin: 0 auto 1rem;
-    font-size: 1.1rem;
-    line-height: 1.6;
+  .member-link-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1px solid #222;
+    background: #0d0d0d;
+    padding: 28px;
   }
 
-  .whatsapp-btn {
-    display: inline-block;
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-    margin-top: 0;
+  .member-link-card h3 {
+    margin: 0 0 14px;
+    font-size: 32px;
+    line-height: .95;
+  }
+
+  .member-link-card p {
+    flex: 1;
+    margin: 0 0 24px;
+    color: #888;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 850px) {
+    .member-links {
+      padding-top: 125px;
+    }
+
+    .member-links-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 </head>
@@ -45,18 +64,39 @@
     <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/gallery.html">Gallery</a>
     <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/merch.html">Merch</a>
     <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/whatsapp.html">Whatsapp Community</a>
-    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/meetsandevents.html">Meets & Events</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/meetsandevents.html">Meets &amp; Events</a>
     <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/waxisdead.html">Wax is Dead®</a>
     <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/photographers.html">Photographers</a>
     <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/hotspots.html">Hot Spots</a>
   </nav>
 </header>
 
-<section class="section dark">
-  <div class="section-head"><div><h2>MEMBERS<br><em>USEFUL LINKS</em></h2>
+<section class="section dark member-links">
+  <div class="label">MEMBER HUB</div>
+  <div class="section-head">
+    <div><h2>MEMBERS<br><em>USEFUL LINKS</em></h2></div>
+    <p>Your next community moment is just a click away. Pick your next adventure below!</p>
+  </div>
 
-    <div class="whatsapp-section"><a href="https://chat.whatsapp.com/LNDWdgxKVzcJJkNSi16e05?s=cl&p=a&mlu=4&ilr=4" class="btn black whatsapp-btn" target="_blank" rel="noopener">Whatsapp community</a></div>
-  <div class="whatsapp-section"><a href="https://www.facebook.com/share/g/1966BFCkyh/" class="btn black whatsapp-btn" target="_blank" rel="noopener">Facebook page</a></div></div></div>
+  <div class="member-links-grid">
+    <article class="member-link-card">
+      <h3>Feature Friday</h3>
+      <p>Fancy seeing your ride on our Instagram? Enter the draw and let luck pick the next member to take the spotlight.</p>
+      <a href="featurefridaydraw.html" class="btn white">Enter the Draw</a>
+    </article>
+
+    <article class="member-link-card">
+      <h3>Add Your Photos</h3>
+      <p>Got a photo that deserves a lap of honour? Share your car pics so our reps and admins can make them into posters and reels for social media.</p>
+      <a href="addyourphotos.html" class="btn white">Share Your Photos</a>
+    </article>
+
+    <article class="member-link-card">
+      <h3>Guess Who Game Lobby</h3>
+      <p>Add your car and face to the lineup, then put your detective skills to the test in our car-community Guess Who game. Can you spot the driver?</p>
+      <a href="guesswhocargame/gamelobby.html" class="btn white">Enter the Game Lobby</a>
+    </article>
+  </div>
 </section>
 
 <footer><img src="unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
