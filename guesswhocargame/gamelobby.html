@@ -39,18 +39,16 @@
   <div class="card">
     <h2>📊 This Month's Leaderboard</h2>
     <table>
-      <thead><tr><th>Rank</th><th>Player</th><th>Instagram</th><th>Score</th></tr></thead>
-      <tbody id="leaderboard-body"><tr><td colspan="4">Loading scores...</td></tr></tbody>
+      <thead><tr><th>Rank</th><th>Player</th><th>Instagram</th><th>Score</th><th>Time</th></tr></thead>
+      <tbody id="leaderboard-body"><tr><td colspan="5">Loading scores...</td></tr></tbody>
     </table>
   </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec';
 
-    // 1. Live Countdown to End of Current Month
     function updateCountdown() {
       const now = new Date();
-      // Midnight on the 1st of next month
       const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0);
       const diff = endOfMonth - now;
 
@@ -69,12 +67,11 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // 2. Fetch Winners (Last 3) & Live Leaderboard
     fetch(API_URL)
       .then(res => res.json())
       .then(data => {
         const winnersDiv = document.getElementById('winners-list');
-        const recentWinners = (data.winners || []).slice(0, 3); // Keep only the 3 most recent winners
+        const recentWinners = (data.winners || []).slice(0, 3);
 
         winnersDiv.innerHTML = recentWinners.length 
           ? recentWinners.map((w, index) => `
@@ -86,12 +83,19 @@
 
         const lbBody = document.getElementById('leaderboard-body');
         lbBody.innerHTML = data.leaderboard && data.leaderboard.length
-          ? data.leaderboard.slice(0, 15).map((p, i) => `<tr><td>#${i + 1}</td><td>${p.name}</td><td>${p.instagram}</td><td><strong>${p.score}</strong></td></tr>`).join('')
-          : '<tr><td colspan="4">No scores yet this month. Be the first to play!</td></tr>';
+          ? data.leaderboard.slice(0, 15).map((p, i) => `
+              <tr>
+                <td>#${i + 1}</td>
+                <td>${p.name}</td>
+                <td>${p.instagram}</td>
+                <td><strong>${p.score}</strong></td>
+                <td>${p.time < 9999 ? p.time + 's' : '-'}</td>
+              </tr>`).join('')
+          : '<tr><td colspan="5">No scores yet this month. Be the first to play!</td></tr>';
       })
       .catch(err => {
         document.getElementById('winners-list').innerText = 'Error loading winners.';
-        document.getElementById('leaderboard-body').innerHTML = `<tr><td colspan="4">Error loading leaderboard: ${err.message}</td></tr>`;
+        document.getElementById('leaderboard-body').innerHTML = `<tr><td colspan="5">Error loading leaderboard: ${err.message}</td></tr>`;
       });
   </script>
 </body>
