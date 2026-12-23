@@ -19,7 +19,7 @@
 <body>
   <!-- STEP 1: Player Registration Gate -->
   <div id="gate-screen">
-    <a href="index.html" style="color: #aaa;">← Back to Lobby</a>
+    <a href="guesswhocargame/gamelobby.html" style="color: #aaa;">← Back to Lobby</a>
     <h1>Enter Player Details</h1>
     <form id="player-form">
       <label>Your Name</label>
@@ -61,7 +61,7 @@
     let player = {};
 
     // Fetch game data on load
-    fetch(API_URL).then(res => res.json()).then(data => {
+    fetch(https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec).then(res => res.json()).then(data => {
       allMembers = data.members;
     });
 
@@ -152,7 +152,7 @@
 
     function endGame() {
       document.getElementById('game-screen').innerHTML = `<h2>Game Over! Final Score: ${score}</h2><p>Saving score to leaderboard...</p>`;
-      fetch(API_URL, {
+      fetch(https://script.google.com/macros/s/AKfycbyOwlNL0lVwy519qOozEZVU9t1wB84RD9rAs0xzETYQ3AAjRcQiyhL4ndBG_tduHAn_/exec, {
         method: 'POST',
         body: JSON.stringify({
           action: 'saveScore',
