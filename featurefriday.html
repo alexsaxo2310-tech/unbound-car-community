@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feature Friday Draw</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 440px; margin: 30px auto; text-align: center; padding: 0 20px; color: #24292f; }
+    input[type="text"], input[type="number"], input[type="file"], button { padding: 12px; font-size: 16px; width: 100%; margin-top: 10px; box-sizing: border-box; border-radius: 6px; }
+    input[type="text"], input[type="number"], input[type="file"] { border: 1px solid #d0d7de; background: #fff; }
+    .vehicle-row { display: flex; gap: 8px; }
+    .vehicle-row input:nth-child(1) { flex: 2; }
+    .vehicle-row input:nth-child(2) { flex: 2; }
+    .vehicle-row input:nth-child(3) { flex: 1.2; }
+    label.file-label { display: block; text-align: left; font-size: 14px; font-weight: 600; margin-top: 14px; }
+    button { background: #2ea44f; color: white; border: none; font-weight: 600; cursor: pointer; margin-top: 16px; }
+    button:disabled { background: #94d3a2; }
+    #countdown-box { background: #f6f8fa; border: 1px solid #d0d7de; padding: 14px; border-radius: 8px; margin-bottom: 16px; }
+    #countdown { font-size: 22px; font-weight: bold; color: #0969da; margin-top: 4px; }
+    #history-box { background: #ddf4ff; border: 1px solid #54aeff; padding: 14px; border-radius: 8px; margin-bottom: 24px; text-align: left; }
+    #history-box h3 { margin: 0 0 10px 0; font-size: 15px; text-align: center; color: #0550ae; }
+    #history-list { list-style: none; padding: 0; margin: 0; }
+    #history-list li { padding: 8px 0; border-bottom: 1px solid rgba(9, 105, 218, 0.15); display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    #history-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .hist-date { color: #57606a; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+  <div id="countdown-box">
+    <div>Next Feature Friday Draw In:</div>
+    <div id="countdown">Loading timer...</div>
+  </div>
+
+  <div id="history-box" style="display: none;">
+    <h3>🏆 Last 3 Feature Friday Winners</h3>
+    <ul id="history-list"></ul>
+  </div>
+
+  <div id="entry-box">
+    <h2>Enter Feature Friday</h2>
+    <form id="name-form">
+      <input type="text" id="name-input" placeholder="Your Name" required>
+      <input type="text" id="insta-input" placeholder="Instagram Tag (e.g. @username)" required>
+      <div class="vehicle-row">
+        <input type="text" id="make-input" placeholder="Make (e.g. BMW)" required>
+        <input type="text" id="model-input" placeholder="Model (e.g. M2)" required>
+        <input type="number" id="year-input" placeholder="Year" min="1900" max="2030" required>
+      </div>
+      <label class="file-label" for="photo-input">Upload a photo of your car or motorbike:</label>
+      <input type="file" id="photo-input" accept="image/*" required>
+      <button type="submit" id="submit-btn">Submit Entry</button>
+    </form>
+    <p id="status"></p>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbybDQn3kgbGqhjnKBUkLnxhLpuQy_w5AbQCzIN4XPKY8CNywoAw_l4-M1wA1BEGLwLa/exec";
+    // Hour of the Friday draw in 24-hour UK/UTC time (18 = 6:00 PM)
+    const DRAW_HOUR = 18;
+
+    // Automatically calculates the next upcoming Friday and resets for the next week once passed
+    function getNextFridayDraw() {
+      const now = new Date();
+      const target = new Date(now);
+      target.setHours(DRAW_HOUR, 0, 0, 0);
+
+      const dayOfWeek = now.getDay(); // 5 = Friday
+      let daysUntilFriday = (5 - dayOfWeek + 7) % 7;
+
+      // If it is already Friday and past the draw hour, jump to next Friday
+      if (daysUntilFriday === 0 && now >= target) {
+        daysUntilFriday = 7;
+      }
+
+      target.setDate(now.getDate() + daysUntilFriday);
+      return target;
+    }
+
+    function updateCountdown() {
+      const target = getNextFridayDraw();
+      const diff = target - new Date();
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / 1000 / 60) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("countdown").textContent = `${d}d ${h}h ${m}m ${s}s`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Load Last 3 Winners right below the countdown
+    function loadRecentWinners() {
+      fetch(SCRIPT_URL)
+        .then(res => res.json())
+        .then(data => {
+          const historyList = document.getElementById("history-list");
+          historyList.innerHTML = "";
+          if (data.history && data.history.length > 0) {
+            document.getElementById("history-box").style.display = "block";
+            data.history.forEach(item => {
+              const li = document.createElement("li");
+              li.innerHTML = `<span><strong>${item.name}</strong> (${item.instagram})<br><small>${item.vehicle}</small></span><span class="hist-date">${item.date}</span>`;
+              historyList.appendChild(li);
+            });
+          }
+        });
+    }
+    loadRecentWinners();
+
+    // Compress image in browser before uploading
+    function compressImage(file) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = event => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxDim = 1280;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.85).split(",")[1]);
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("name-form").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submit-btn");
+      const status = document.getElementById("status");
+      const file = document.getElementById("photo-input").files[0];
+      if (!file) return;
+
+      btn.disabled = true;
+      status.textContent = "Uploading photo & entry...";
+
+      const base64Photo = await compressImage(file);
+      const payload = {
+        name: document.getElementById("name-input").value,
+        instagram: document.getElementById("insta-input").value,
+        make: document.getElementById("make-input").value,
+        model: document.getElementById("model-input").value,
+        year: document.getElementById("year-input").value,
+        photoBase64: base64Photo,
+        photoMimeType: "image/jpeg"
+      };
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+      .then(res => res.text())
+      .then(() => {
+        status.textContent = "You're entered for Feature Friday!";
+        document.getElementById("name-form").reset();
+        btn.disabled = false;
+      });
+    });
+  </script>
+</body>
+</html>
