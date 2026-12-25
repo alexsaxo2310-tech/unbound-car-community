@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIP Members Access</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .login-card {
+      background-color: #1e293b;
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      border: 1px solid #334155;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    p.subtitle {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background-color: #0f172a;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="password"]:focus {
+      border-color: #38bdf8;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      background-color: #0284c7;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #0369a1;
+    }
+
+    button:disabled {
+      background-color: #475569;
+      cursor: not-allowed;
+    }
+
+    #status-message {
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      min-height: 1.25rem;
+      color: #f87171;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <h1>VIP Members Area</h1>
+    <p class="subtitle">Enter your password to unlock this page.</p>
+    
+    <form id="login-form">
+      <input 
+        type="password" 
+        id="password-input" 
+        placeholder="Enter password" 
+        required 
+        autocomplete="current-password"
+      />
+      <button type="submit" id="submit-btn">Unlock Page</button>
+    </form>
+
+    <div id="status-message"></div>
+  </div>
+
+  <script>
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
+    const SCRIPT_URL = "YOUR_WEB_APP_URL_HERE";
+
+    const form = document.getElementById("login-form");
+    const passwordInput = document.getElementById("password-input");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusMessage = document.getElementById("status-message");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const password = passwordInput.value;
+      statusMessage.textContent = "";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Verifying...";
+
+      try {
+        // Sending as text/plain avoids CORS preflight issues with Google Apps Script
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({ password: password })
+        });
+
+        const data = await response.json();
+
+        if (data.success && data.html) {
+          // Replace the entire current document with the protected HTML
+          document.open();
+          document.write(data.html);
+          document.close();
+        } else {
+          statusMessage.textContent = data.message || "Incorrect password.";
+          passwordInput.value = "";
+          passwordInput.focus();
+        }
+      } catch (error) {
+        statusMessage.textContent = "Connection error. Please try again.";
+        console.error("Error:", error);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Unlock Page";
+      }
+    });
+  </script>
+
+</body>
+</html>
