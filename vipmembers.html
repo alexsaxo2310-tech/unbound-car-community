@@ -3,114 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VIP Members Access</title>
+  <meta name="description" content="VIP Members Access for the Unbound UK car community">
+  <title>VIP MEMBERS ACCESS — UNBOUND UK Car Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #0f172a;
-      color: #f8fafc;
+    .vip-section {
+      min-height: calc(100vh - 185px);
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      padding: 1rem;
+      padding-top: 185px;
+      padding-bottom: 115px;
     }
 
     .login-card {
-      background-color: #1e293b;
+      background-color: #0d0d0d;
       padding: 2.5rem 2rem;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      border: 1px solid #222;
       width: 100%;
-      max-width: 380px;
+      max-width: 420px;
       text-align: center;
-      border: 1px solid #334155;
     }
 
-    h1 {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-      font-weight: 600;
+    .login-card h1 {
+      font-size: 42px;
+      line-height: 0.9;
+      margin-bottom: 1rem;
+    }
+
+    .login-card h1 em {
+      color: #858585;
     }
 
     p.subtitle {
-      color: #94a3b8;
-      font-size: 0.9rem;
+      color: #888;
+      font-size: 12px;
+      line-height: 1.7;
       margin-bottom: 1.75rem;
     }
 
     input[type="password"] {
       width: 100%;
-      padding: 0.75rem 1rem;
-      font-size: 1rem;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background-color: #0f172a;
-      color: #ffffff;
+      padding: 14px 16px;
+      font: 500 12px Inter, Arial, sans-serif;
+      border: 1px solid #333;
+      background-color: #050505;
+      color: #fff;
       margin-bottom: 1rem;
       outline: none;
       transition: border-color 0.2s;
     }
 
     input[type="password"]:focus {
-      border-color: #38bdf8;
+      border-color: #777;
     }
 
-    button {
+    #submit-btn {
       width: 100%;
-      padding: 0.75rem 1rem;
-      font-size: 1rem;
-      font-weight: 600;
-      border: none;
-      border-radius: 8px;
-      background-color: #0284c7;
-      color: #ffffff;
+      padding: 15px 20px;
+      font: 800 10px Inter, Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: 0;
+      background-color: #fff;
+      color: #000;
       cursor: pointer;
-      transition: background-color 0.2s;
+      transition: background-color 0.2s, color 0.2s;
     }
 
-    button:hover {
-      background-color: #0369a1;
+    #submit-btn:hover {
+      background-color: #bdbdbd;
     }
 
-    button:disabled {
-      background-color: #475569;
+    #submit-btn:disabled {
+      background-color: #333;
+      color: #777;
       cursor: not-allowed;
     }
 
     #status-message {
       margin-top: 1rem;
-      font-size: 0.875rem;
+      font-size: 12px;
       min-height: 1.25rem;
       color: #f87171;
+    }
+
+    @media (max-width: 850px) {
+      .vip-section {
+        min-height: calc(100vh - 180px);
+        padding: 150px 7% 80px;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="topline"></div>
+  <header>
+    <a href="index.html" class="logo"><img src="unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/index.html">Home</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/gallery.html">Gallery</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/merch.html">Merch</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/whatsapp.html">Whatsapp Community</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/meetsandevents.html">Meets & Events</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/waxisdead.html">Wax is Dead®</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/photographers.html">Photographers</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/hotspots.html">Hot Spots</a>
+    </nav>
+  </header>
 
-  <div class="login-card">
-    <h1>VIP Members Area</h1>
-    <p class="subtitle">Enter your password to unlock this page.</p>
-    
-    <form id="login-form">
-      <input 
-        type="password" 
-        id="password-input" 
-        placeholder="Enter password" 
-        required 
-        autocomplete="current-password"
-      />
-      <button type="submit" id="submit-btn">Unlock Page</button>
-    </form>
+  <section class="vip-section section dark">
+    <div class="login-card">
+      <h1>VIP MEMBERS<br><em>ACCESS</em></h1>
+      <p class="subtitle">Enter your password to unlock this page.</p>
 
-    <div id="status-message"></div>
-  </div>
+      <form id="login-form">
+        <input
+          type="password"
+          id="password-input"
+          placeholder="Enter password"
+          required
+          autocomplete="current-password"
+        />
+        <button type="submit" id="submit-btn">Unlock Page</button>
+      </form>
+
+      <div id="status-message"></div>
+    </div>
+  </section>
+
+  <footer>
+    <img src="unbound-logo.png" alt="Unbound">
+    <div>© <span id="year"></span> UNBOUND</div>
+    <div>UNITED BY PASSION • DRIVEN BY RESPECT</div>
+  </footer>
 
   <script>
     // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
@@ -130,7 +160,6 @@
       submitBtn.textContent = "Verifying...";
 
       try {
-        // Sending as text/plain avoids CORS preflight issues with Google Apps Script
         const response = await fetch(SCRIPT_URL, {
           method: "POST",
           headers: {
@@ -142,7 +171,6 @@
         const data = await response.json();
 
         if (data.success && data.html) {
-          // Replace the entire current document with the protected HTML
           document.open();
           document.write(data.html);
           document.close();
@@ -160,6 +188,6 @@
       }
     });
   </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
