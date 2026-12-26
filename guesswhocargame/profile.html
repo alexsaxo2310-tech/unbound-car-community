@@ -4,13 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Member Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #111; color: #fff; text-align: center; }
-    img { width: 100%; max-width: 350px; border-radius: 10px; margin: 10px 0; border: 2px solid #333; }
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto; padding: 105px 20px 20px; background: #111; color: #fff; text-align: center; }
+    #profile-container img { width: 100%; max-width: 350px; border-radius: 10px; margin: 10px 0; border: 2px solid #333; }
     .btn { display: inline-block; margin-top: 20px; padding: 12px 24px; background: #e63946; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; }
   </style>
 </head>
 <body>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/index.html">Home</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/gallery.html">Gallery</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/merch.html">Merch</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/whatsapp.html">Whatsapp Community</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/meetsandevents.html">Meets & Events</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/waxisdead.html">Wax is Dead®</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/photographers.html">Photographers</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/hotspots.html">Hot Spots</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/vipmembers.html">VIP members</a>
+    </nav>
+  </header>
+
   <div id="profile-container">Loading member profile...</div>
 
   <script>
@@ -46,5 +67,7 @@
         });
     }
   </script>
+  <footer><img src="../unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
+  <script src="../script.js"></script>
 </body>
 </html>

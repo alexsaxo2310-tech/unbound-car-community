@@ -4,12 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>New Player - Guess The Driver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 500px; margin: 0 auto; padding: 20px; background: #111; color: #fff; }
+    body { font-family: system-ui, sans-serif; max-width: 500px; margin: 0 auto; padding: 105px 20px 20px; background: #111; color: #fff; }
     label { display: block; margin-top: 15px; font-weight: bold; }
     input { width: 100%; padding: 10px; margin-top: 5px; border-radius: 5px; border: 1px solid #444; background: #222; color: #fff; box-sizing: border-box; }
-    button { margin-top: 20px; width: 100%; padding: 12px; background: #2a9d8f; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
-    button:disabled { background: #555; cursor: not-allowed; }
+    #submit-btn { margin-top: 20px; width: 100%; padding: 12px; background: #2a9d8f; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    #submit-btn:disabled { background: #555; cursor: not-allowed; }
     
     #status-container { display: none; margin-top: 20px; background: #1e1e1e; padding: 15px; border-radius: 8px; border: 1px solid #333; }
     .progress-track { width: 100%; height: 12px; background: #333; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
@@ -19,6 +23,23 @@
   </style>
 </head>
 <body>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/index.html">Home</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/gallery.html">Gallery</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/merch.html">Merch</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/whatsapp.html">Whatsapp Community</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/meetsandevents.html">Meets & Events</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/waxisdead.html">Wax is Dead®</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/photographers.html">Photographers</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/hotspots.html">Hot Spots</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/vipmembers.html">VIP members</a>
+    </nav>
+  </header>
+
   <a href="gamelobby.html" style="color: #aaa;">← Back to Lobby</a>
   <h1>Join the Game Roster!</h1>
   
@@ -138,5 +159,7 @@
       }
     }
   </script>
+  <footer><img src="../unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
+  <script src="../script.js"></script>
 </body>
 </html>

@@ -4,12 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Play - Guess The Driver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #111; color: #fff; }
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 105px 20px 20px; background: #111; color: #fff; }
     .hidden { display: none; }
     input, select { width: 100%; padding: 10px; margin: 8px 0 16px; border-radius: 5px; background: #222; color: #fff; border: 1px solid #444; box-sizing: border-box; }
-    button { padding: 12px 24px; background: #e63946; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; }
-    button:disabled { background: #555; cursor: not-allowed; }
+    #gate-screen button, #game-screen button { padding: 12px 24px; background: #e63946; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; }
+    #gate-screen button:disabled, #game-screen button:disabled { background: #555; cursor: not-allowed; }
     .face-img { width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 3px solid #e63946; display: block; margin: 0 auto 20px; }
     .car-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
     .car-option { border: 3px solid transparent; border-radius: 8px; cursor: pointer; overflow: hidden; }
@@ -19,6 +23,23 @@
   </style>
 </head>
 <body>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/index.html">Home</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/gallery.html">Gallery</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/merch.html">Merch</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/whatsapp.html">Whatsapp Community</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/meetsandevents.html">Meets & Events</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/waxisdead.html">Wax is Dead®</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/photographers.html">Photographers</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/hotspots.html">Hot Spots</a>
+      <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/vipmembers.html">VIP members</a>
+    </nav>
+  </header>
+
   <!-- STEP 1: Player Registration Gate -->
   <div id="gate-screen">
     <a href="gamelobby.html" style="color: #aaa;">← Back to Lobby</a>
@@ -189,5 +210,7 @@
       });
     }
   </script>
+  <footer><img src="../unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
+  <script src="../script.js"></script>
 </body>
 </html>
