@@ -11,9 +11,12 @@
   <link rel="stylesheet" href="../style.css">
   <style>
     .review { padding-top: 145px; min-height: 80vh; }
-    .review form { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .review input { padding: 13px; background: #0d0d0d; color: #fff; border: 1px solid #333; font: 16px Inter, Arial, sans-serif; }
+    .review form { display: grid; gap: 14px; max-width: 420px; margin-top: 30px; }
+    .review input { width: 100%; padding: 13px; background: #0d0d0d; color: #fff; border: 1px solid #333; font: 16px Inter, Arial, sans-serif; }
     .review button { border: 0; cursor: pointer; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .actions[hidden], .review form[hidden] { display: none; }
+    .idea button { display: block; margin-top: 18px; }
     .review button:disabled { opacity: .55; cursor: not-allowed; }
     #status { color: #aaa; font-size: 13px; }
     .ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 18px; }
@@ -39,9 +42,14 @@
   <main class="section review">
     <h2>MEET<br><em>IDEAS.</em></h2>
     <form id="loginForm">
-      <input id="password" type="password" placeholder="Admin password" aria-label="Admin password" autocomplete="current-password" required>
-      <button type="submit" class="btn white">View / refresh ideas</button>
+      <input name="username" placeholder="Username" aria-label="Username" autocomplete="username" required>
+      <input name="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+      <button type="submit" class="btn white">Sign in</button>
     </form>
+    <div class="actions" id="actions" hidden>
+      <button type="button" class="btn white" id="refresh">Refresh</button>
+      <button type="button" class="btn white" id="signOut">Sign out</button>
+    </div>
     <p id="status" role="status"></p>
     <div class="ideas" id="ideas"></div>
   </main>
@@ -79,35 +87,85 @@
         element('p', idea.description),
         element('small', 'Submitted ' + idea.submitted)
       );
+      const remove = element('button', 'Delete');
+      remove.type = 'button';
+      remove.className = 'btn white';
+      remove.addEventListener('click', () => deleteIdea(idea, remove));
+      article.append(remove);
       return article;
+    }
+
+    const actions = document.getElementById('actions');
+    let token = '';
+
+    async function post(url, body) {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+      const result = await response.json();
+      if (result.status === 'expired') signOut();
+      if (result.status !== 'success') throw new Error(result.message);
+      return result;
+    }
+
+    function signOut() {
+      token = '';
+      list.replaceChildren();
+      actions.hidden = true;
+      form.hidden = false;
+      statusText.textContent = '';
+    }
+
+    async function loadIdeas() {
+      list.replaceChildren();
+      statusText.textContent = 'Loading…';
+      try {
+        const result = await post(MEET_IDEAS_URL, { action: 'list', token });
+        statusText.textContent = result.ideas.length ? result.ideas.length + ' idea(s), newest first.' : 'No ideas yet.';
+        list.replaceChildren(...result.ideas.map(card));
+      } catch (error) {
+        statusText.textContent = error.message || 'Could not load ideas. Please try again.';
+      }
+    }
+
+    async function deleteIdea(idea, button) {
+      if (!confirm('Delete the ' + idea.type.toLowerCase() + ' idea from ' + idea.name + '? This cannot be undone.')) return;
+      button.disabled = true;
+      try {
+        await post(MEET_IDEAS_URL, { action: 'delete', id: idea.id, token });
+        await loadIdeas();
+      } catch (error) {
+        statusText.textContent = error.message || 'Could not delete the idea. Please try again.';
+        button.disabled = false;
+      }
     }
 
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      list.replaceChildren();
-      if (!MEET_IDEAS_URL) {
-        statusText.textContent = 'Not connected yet: add the web app URL to meet-ideas-config.js.';
+      if (!MEET_IDEAS_URL || !MEET_LOGIN_URL) {
+        statusText.textContent = 'Not connected yet: add both web app URLs to meet-ideas-config.js.';
         return;
       }
       const button = form.querySelector('button');
       button.disabled = true;
-      statusText.textContent = 'Loading…';
+      statusText.textContent = 'Signing in…';
       try {
-        const response = await fetch(MEET_IDEAS_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'list', password: document.getElementById('password').value })
-        });
-        const result = await response.json();
-        if (result.status !== 'success') throw new Error(result.message);
-        statusText.textContent = result.ideas.length ? result.ideas.length + ' idea(s), newest first.' : 'No ideas yet.';
-        list.append(...result.ideas.map(card));
+        token = (await post(MEET_LOGIN_URL, Object.fromEntries(new FormData(form)))).token;
+        form.reset();
+        form.hidden = true;
+        actions.hidden = false;
+        await loadIdeas();
       } catch (error) {
-        statusText.textContent = error.message || 'Could not load ideas. Please try again.';
+        statusText.textContent = error.message || 'Could not sign in. Please try again.';
       } finally {
         button.disabled = false;
       }
     });
+
+    document.getElementById('refresh').addEventListener('click', loadIdeas);
+    document.getElementById('signOut').addEventListener('click', signOut);
   </script>
 </body>
 </html>
