@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Offence Guide Admin | UNBOUND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="offence-guide.css">
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav><a href="../index.html">Home</a><a href="adminslinks.html">Admin Tools</a></nav>
+  </header>
+  <main class="section dark guide">
+    <div class="label">ADMIN</div>
+    <h2>OFFENCE GUIDE<br><em>ADMIN.</em></h2>
+    <p class="guide-intro">Sign in with your guidelines admin credentials to add an offence. Entries are visible to anyone with the guide link; do not include member details.</p>
+    <form id="loginForm" class="guide-form">
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn white" type="submit">Sign in</button>
+    </form>
+    <form id="offenceForm" class="guide-form" hidden>
+      <label>Offence<input name="name" maxlength="200" required></label>
+      <label>Resulting action
+        <select name="resultingAction" required>
+          <option value="">Choose an action</option>
+          <option>Warning in DMs</option><option>Removal</option><option>Detention 24H</option>
+        </select>
+      </label>
+      <button class="btn white" type="submit">Add offence</button>
+      <button class="btn white" id="signOut" type="button">Sign out</button>
+    </form>
+    <p id="status" class="guide-status" role="status" aria-live="polite"></p>
+    <div class="guide-links"><a class="btn white" href="offence-guide.html">View guide</a><a class="btn white" href="adminslinks.html">Admin tools</a></div>
+  </main>
+  <footer><img src="../unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
+  <script src="../script.js"></script>
+  <script src="../meet-ideas-config.js"></script>
+  <script src="offence-guide-config.js"></script>
+  <script src="offence-guide-admin.js"></script>
+</body>
+</html>

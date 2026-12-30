@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offence Guide | UNBOUND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="offence-guide.css">
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav><a href="../index.html">Home</a><a href="adminslinks.html">Admin Tools</a></nav>
+  </header>
+  <main class="section dark guide">
+    <div class="label">ADMIN GUIDE</div>
+    <h2>OFFENCE<br><em>GUIDE.</em></h2>
+    <p class="guide-intro">Find the action for a potential offence. This guide is visible to anyone with the link.</p>
+    <div class="guide-controls">
+      <label for="sort">Organise by
+        <select id="sort"><option value="name">Offence name A–Z</option><option value="action">Resulting action</option></select>
+      </label>
+      <label for="filter">Filter by action
+        <select id="filter"><option value="">All actions</option><option>Warning in DMs</option><option>Removal</option><option>Detention 24H</option></select>
+      </label>
+    </div>
+    <p id="status" class="guide-status" role="status" aria-live="polite"></p>
+    <div id="offences" class="offence-list"></div>
+    <div class="guide-links"><a class="btn white" href="offence-guide-admin.html">Admin sign in</a></div>
+  </main>
+  <footer><img src="../unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
+  <script src="../script.js"></script>
+  <script src="offence-guide-config.js"></script>
+  <script src="offence-guide.js"></script>
+</body>
+</html>
