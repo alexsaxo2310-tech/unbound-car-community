@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guidelines — UNBOUND UK Car Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .guideline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 1240px; margin: auto; }
+    .guideline-card { border: 1px solid #222; background: #0d0d0d; padding: 24px; }
+    .guideline-card h3 { font-size: 35px; margin: 0 0 20px; }
+    .guideline-card li { color: #bbb; line-height: 1.7; margin-bottom: 12px; }
+    #status { text-align: center; color: #888; }
+    @media (max-width: 700px) { .guideline-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <a href="index.html" class="logo"><img src="unbound-logo.png" alt="Unbound"></a>
+  <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="merch.html">Merch</a>
+    <a href="whatsapp.html">Whatsapp Community</a>
+    <a href="meetsandevents.html">Meets &amp; Events</a>
+    <a href="waxisdead.html">Wax is Dead®</a>
+    <a href="photographers.html">Photographers</a>
+    <a href="hotspots.html">Hot Spots</a>
+    <a href="vipmembers.html">VIP members</a>
+  </nav>
+</header>
+
+<section class="section dark">
+  <div class="label">GUIDELINES</div>
+  <div class="section-head"><div><h2>OUR<br><em>GUIDELINES.</em></h2><p>United by passion. Driven by respect.</p></div></div>
+  <p id="status">Loading guidelines...</p>
+  <div class="guideline-grid">
+    <div class="guideline-card"><h3>DO'S</h3><ul id="dos"></ul></div>
+    <div class="guideline-card"><h3>DON'TS</h3><ul id="donts"></ul></div>
+  </div>
+</section>
+
+<footer><img src="unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
+<script src="script.js"></script>
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwGDnXBzIeMT2EMaaZvxqDNNMA7tfN2JP13PP-sWQqnbM58r2sT1vIUwLDqOmyx5MhJ/exec';
+  const status = document.getElementById('status');
+
+  fetch(SCRIPT_URL + '?format=json')
+    .then(response => response.json())
+    .then(entries => {
+      entries.forEach(entry => {
+        const item = document.createElement('li');
+        item.textContent = entry.text;
+        document.getElementById(entry.type === 'Do' ? 'dos' : 'donts').appendChild(item);
+      });
+      status.textContent = entries.length ? '' : 'No guidelines added yet.';
+    })
+    .catch(() => {
+      status.textContent = 'Could not load the guidelines. Please try again later.';
+    });
+</script>
+</body>
+</html>
