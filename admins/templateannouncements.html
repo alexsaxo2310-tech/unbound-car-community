@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Announcement templates for Unbound admins">
+  <title>Template Announcements | UNBOUND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .templates { padding-top: 145px; }
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .template-card { border: 1px solid #222; background: #0d0d0d; padding: 28px; }
+    .template-card h3 { margin: 0 0 18px; font-size: 32px; line-height: .95; }
+    .template-card textarea {
+      display: block;
+      width: 100%;
+      min-height: 260px;
+      padding: 16px;
+      margin-bottom: 18px;
+      border: 1px solid #333;
+      background: #050505;
+      color: #ddd;
+      font: 400 14px/1.7 Inter, sans-serif;
+      resize: vertical;
+    }
+    .template-card button { border: 0; cursor: pointer; }
+    .copy-status { display: block; min-height: 1.7em; margin-top: 10px; color: #aaa; font-size: 12px; }
+    @media (max-width: 850px) {
+      .templates { padding-top: 125px; }
+      .template-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../merch.html">Merch</a>
+      <a href="../whatsapp.html">Whatsapp Community</a>
+      <a href="../meetsandevents.html">Meets &amp; Events</a>
+      <a href="../waxisdead.html">Wax is Dead®</a>
+      <a href="../photographers.html">Photographers</a>
+      <a href="../hotspots.html">Hot Spots</a>
+      <a href="../vipmembers.html">VIP members</a>
+    </nav>
+  </header>
+
+  <main class="section dark templates">
+    <div class="label">ADMIN HUB</div>
+    <div class="section-head">
+      <div><h2>TEMPLATE<br><em>ANNOUNCEMENTS</em></h2></div>
+      <p>Copy an announcement to share with the community. Replace any details in brackets before posting.</p>
+    </div>
+
+    <div class="template-grid">
+      <article class="template-card">
+        <h3 id="meet-title">New Meet Announcement</h3>
+        <textarea readonly aria-labelledby="meet-title">📢 UNBOUND MEET ANNOUNCEMENT 🚗
+
+📍 Location: [location]
+📅 Date: [date]
+🕑 Time: [time]
+
+All cars and bikes welcome. Please respect the venue and local residents — no revving or antisocial driving.
+
+Let us know if you're coming 👀
+
+— Team Unbound</textarea>
+        <button type="button" class="btn white">COPY MESSAGE</button>
+        <span class="copy-status" role="status"></span>
+      </article>
+      <article class="template-card">
+        <h3 id="show-title">Car Show / Event Stand</h3>
+        <textarea readonly aria-labelledby="show-title">📢 UNBOUND ON TOUR! 🔥
+
+We're planning a club stand at [event name]!
+
+📍 Location: [location]
+📅 Date: [date]
+🎟️ Tickets: [price / link]
+
+Want your ride on the stand? Reply with your name and a photo of your car by [deadline] 📸
+
+— Team Unbound</textarea>
+        <button type="button" class="btn white">COPY MESSAGE</button>
+        <span class="copy-status" role="status"></span>
+      </article>
+      <article class="template-card">
+        <h3 id="reminder-title">Meet Reminder</h3>
+        <textarea readonly aria-labelledby="reminder-title">⏰ REMINDER!
+
+[event name] is happening on [date] at [time].
+
+📍 [location]
+
+Arrive safely, respect the venue and each other. See you there 🖤
+
+— Team Unbound</textarea>
+        <button type="button" class="btn white">COPY MESSAGE</button>
+        <span class="copy-status" role="status"></span>
+      </article>
+      <article class="template-card">
+        <h3 id="change-title">Change or Cancellation</h3>
+        <textarea readonly aria-labelledby="change-title">⚠️ IMPORTANT UPDATE
+
+[event name] on [date] has been [cancelled / moved / rescheduled].
+
+Reason: [reason]
+New details: [new date, time and location, or "to be confirmed"]
+
+Sorry for any inconvenience and thank you for understanding 🖤
+
+— Team Unbound</textarea>
+        <button type="button" class="btn white">COPY MESSAGE</button>
+        <span class="copy-status" role="status"></span>
+      </article>
+      <article class="template-card">
+        <h3 id="merch-title">New Merch Announcement</h3>
+        <textarea readonly aria-labelledby="merch-title">📢 NEW UNBOUND MERCH! 🔥
+
+[item name] is now available.
+
+Check it out here:
+https://alexsaxo2310-tech.github.io/unbound-car-community/merch.html
+
+— Team Unbound</textarea>
+        <button type="button" class="btn white">COPY MESSAGE</button>
+        <span class="copy-status" role="status"></span>
+      </article>
+      <article class="template-card">
+        <h3 id="rules-title">Community Reminder</h3>
+        <textarea readonly aria-labelledby="rules-title">📢 QUICK REMINDER
+
+Let's keep Unbound a friendly, toxic-free community. Please respect each other, keep chats on topic and speak to an admin if there's a problem.
+
+Thanks for helping keep this a great place to be 🖤
+
+— Team Unbound</textarea>
+        <button type="button" class="btn white">COPY MESSAGE</button>
+        <span class="copy-status" role="status"></span>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <img src="../unbound-logo.png" alt="Unbound">
+    <div>© <span id="year"></span> UNBOUND</div>
+    <div>UNITED BY PASSION • DRIVEN BY RESPECT</div>
+  </footer>
+  <script src="../script.js"></script>
+  <script>
+    document.querySelectorAll('.template-card').forEach(function (card) {
+      var message = card.querySelector('textarea');
+      var status = card.querySelector('.copy-status');
+      card.querySelector('button').addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(message.value);
+          status.textContent = 'Message copied.';
+        } catch (error) {
+          message.focus();
+          message.select();
+          status.textContent = 'Could not copy automatically. Copy the selected text manually.';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
