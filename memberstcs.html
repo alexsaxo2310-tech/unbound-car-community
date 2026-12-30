@@ -3,106 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unbound | Member Terms & Conditions</title>
+  <title>MEMBER TERMS &amp; CONDITIONS — UNBOUND UK Car Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <style>
-    :root {
-      --bg-color: #121212;
-      --card-bg: #1e1e1e;
-      --text-main: #f0f0f0;
-      --text-muted: #b0b0b0;
-      --accent: #ff4500;
-      --accent-hover: #e03d00;
-      --border: #333333;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.6;
-      margin: 0;
-      padding: 20px;
-    }
-    .container {
-      max-width: 750px;
-      margin: 0 auto;
-      background: var(--card-bg);
-      padding: 30px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    }
-    h1, h2 {
-      color: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-    h1 { font-size: 1.8rem; margin-top: 0; }
-    h2 { font-size: 1.2rem; margin-top: 25px; color: var(--accent); }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 10px; color: var(--text-muted); }
-    li strong { color: var(--text-main); }
-    .tip-box {
-      background: rgba(255, 69, 0, 0.1);
-      border-left: 4px solid var(--accent);
-      padding: 15px;
-      margin: 20px 0;
-      border-radius: 4px;
-    }
+    .tc-card { max-width: 1240px; margin: 0 auto; padding: 30px; background: #0d0d0d; border: 1px solid #222; font-size: 13px; line-height: 1.8; color: #888; }
+    .tc-card > p:first-child { margin-top: 0; }
+    .tc-card h3 { font-size: 35px; line-height: .9; color: #f5f5f5; margin: 45px 0 20px; padding-bottom: 15px; border-bottom: 1px solid #222; }
+    .tc-card ul { padding-left: 20px; }
+    .tc-card li { margin-bottom: 10px; }
+    .tc-card strong { color: #ddd; }
+    .tip-box { background: #151515; border-left: 3px solid #fff; padding: 18px 20px; margin: 30px 0; }
     .form-group { margin-bottom: 15px; }
-    label { display: block; margin-bottom: 5px; font-weight: bold; }
-    input[type="text"] {
-      width: 100%;
-      padding: 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #121212;
-      color: #fff;
-      font-size: 1rem;
-      box-sizing: border-box;
-    }
-    .checkbox-group {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin: 20px 0;
-      cursor: pointer;
-    }
-    .checkbox-group input { margin-top: 5px; transform: scale(1.2); }
-    button {
-      width: 100%;
-      padding: 14px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-size: 1.1rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    button:hover { background: var(--accent-hover); }
-    button:disabled { background: #555; cursor: not-allowed; }
-    #statusMessage {
-      margin-top: 15px;
-      text-align: center;
-      font-weight: bold;
-    }
-    .sheet-link {
-      display: block;
-      text-align: center;
-      margin-top: 20px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: 700; color: #ddd; }
+    .form-group input { width: 100%; padding: 14px 16px; font: 500 13px Inter, Arial, sans-serif; border: 1px solid #333; background: #050505; color: #fff; outline: none; }
+    .form-group input:focus { border-color: #777; }
+    .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0; cursor: pointer; }
+    .checkbox-group input { margin-top: 5px; accent-color: #fff; }
+    #submitBtn { width: 100%; padding: 15px 20px; font: 800 10px Inter, Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; border: 0; background: #fff; color: #000; cursor: pointer; }
+    #submitBtn:hover { background: #bdbdbd; }
+    #submitBtn:disabled { background: #333; color: #777; cursor: not-allowed; }
+    #statusMessage { margin-top: 15px; text-align: center; font-weight: bold; }
   </style>
 </head>
 <body>
+<div class="topline"></div>
+<header>
+  <a href="index.html" class="logo"><img src="unbound-logo.png" alt="Unbound"></a>
+  <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+  <nav>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/index.html">Home</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/gallery.html">Gallery</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/merch.html">Merch</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/whatsapp.html">Whatsapp Community</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/meetsandevents.html">Meets & Events</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/waxisdead.html">Wax is Dead®</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/photographers.html">Photographers</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/hotspots.html">Hot Spots</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/vipmembers.html">VIP members</a>
+  </nav>
+</header>
 
-<div class="container">
-  <h1>Unbound Community — Member Terms &amp; Guidelines</h1>
+<section class="section dark">
+  <div class="label">MEMBERS</div>
+  <div class="section-head"><div><h2>MEMBER TERMS<br><em>&amp; GUIDELINES.</em></h2></div></div>
+<div class="tc-card">
   <p>Welcome to <strong>Unbound</strong>! Whether you're on two wheels or four, we’re glad to have you here. Please read through how we run things and sign below to confirm you're on board.</p>
 
-  <h2>1. Community Rules &amp; Conduct</h2>
+  <h3>1. Community Rules &amp; Conduct</h3>
   <ul>
     <li><strong>Zero Drama Policy:</strong> Leave personal beef and ego at the door. If there is someone in the group you don’t get along with, learn to tolerate them or simply ignore them. Do not bring arguments into the chat.</li>
     <li><strong>Respect All Builds &amp; Rides:</strong> Whether it's a stock daily, a fully built track weapon, or a 125cc commuter—respect the passion, not just the price tag. Constructive banter is fine; genuine hate isn't.</li>
@@ -112,7 +62,7 @@
     <li><strong>Admin Decisions are Final:</strong> Admins are here to keep the community running smoothly. Failing to follow these guidelines may result in removal from the chats.</li>
   </ul>
 
-  <h2>2. Getting Involved &amp; Socials</h2>
+  <h3>2. Getting Involved &amp; Socials</h3>
   <ul>
     <li><strong>Introduce Yourself:</strong> Don't be a ghost! Drop a message in the chat, tell us what you drive or ride, and share a few photos of your build.</li>
     <li><strong>Share Your Ideas:</strong> Got an idea for a cruise route, a meet spot, or a group challenge? Throw it in the chat or fill in our form in the VIP members section—we love seeing members get involved.</li>
@@ -124,8 +74,8 @@
     Our general chat gets very active, and notifications can quickly become endless. We strongly recommend <strong>muting notifications</strong> for the main chat. Don't worry—you will still get pinged if someone replies to you directly, tags you, or if admins use <strong>@all</strong> for challenges, meets, and important announcements.
   </div>
 
-  <h2>3. Acknowledge &amp; Sign</h2>
-  <p style="font-size: 0.9rem; color: var(--text-muted);">Note: Your name and Instagram handle will be logged securely for Unbound admins.</p>
+  <h3>3. Acknowledge &amp; Sign</h3>
+  <p>Note: Your name and Instagram handle will be logged securely for Unbound admins.</p>
 
   <form id="tcForm">
     <div class="form-group">
@@ -146,9 +96,10 @@
     <button type="submit" id="submitBtn">Sign &amp; Acknowledge</button>
     <div id="statusMessage"></div>
   </form>
-
-
 </div>
+</section>
+
+<footer><img src="unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
 
 <script>
   // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
@@ -183,20 +134,21 @@
       body: JSON.stringify(payload)
     })
     .then(() => {
-      statusMessage.style.color = '#4caf50';
+      statusMessage.style.color = '#4ade80';
       statusMessage.textContent = 'Thanks for signing! Welcome to Unbound.';
       form.reset();
       submitBtn.textContent = 'Signed ✓';
     })
     .catch(error => {
       console.error('Error:', error);
-      statusMessage.style.color = '#ff4500';
+      statusMessage.style.color = '#f87171';
       statusMessage.textContent = 'Something went wrong. Please try again or message an admin.';
       submitBtn.disabled = false;
       submitBtn.textContent = 'Sign & Acknowledge';
     });
   });
 </script>
+<script src="script.js"></script>
 
 </body>
 </html>
