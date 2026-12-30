@@ -3,27 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unbound Admin | Offense Logger</title>
+  <title>OFFENSE LOGGER — UNBOUND UK Car Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <style>
-    body { font-family: system-ui, sans-serif; background: #121212; color: #f4f4f5; margin: 0; padding: 2rem; }
-    .container { max-width: 900px; margin: 0 auto; }
-    .card { background: #1e1e24; padding: 2rem; border-radius: 8px; border: 1px solid #333; }
-    input, button { padding: 0.75rem; font-size: 1rem; border-radius: 6px; border: 1px solid #444; }
-    input { background: #27272a; color: white; width: 250px; margin-right: 0.5rem; }
-    button { background: #6366f1; color: white; cursor: pointer; border: none; font-weight: bold; }
-    button:hover { background: #4f46e5; }
+    .container { max-width: 1240px; margin: 45px auto 0; }
+    .card { background: #0d0d0d; padding: 30px; border: 1px solid #222; font-size: 13px; color: #888; }
+    .card h3 { font-size: 35px; line-height: .9; color: #f5f5f5; margin: 0 0 15px; }
+    #passcode { width: 280px; max-width: 100%; padding: 14px 16px; margin: 0 8px 8px 0; font: 500 13px Inter, Arial, sans-serif; border: 1px solid #333; background: #050505; color: #fff; outline: none; }
+    #passcode:focus { border-color: #777; }
+    #login-box button, .btn-sheet { padding: 15px 20px; font: 800 10px Inter, Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; border: 0; background: #fff; color: #000; cursor: pointer; }
+    #login-box button:hover, .btn-sheet:hover { background: #bdbdbd; }
+    .btn-sheet { display: inline-block; margin-bottom: 18px; }
     .hidden { display: none; }
-    .header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
-    .btn-sheet { display: inline-block; padding: 0.65rem 1.25rem; background: #10b981; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; }
-    .btn-sheet:hover { background: #059669; }
-    iframe { width: 100%; height: 950px; border: none; border-radius: 8px; background: white; }
+    iframe { display: block; width: 100%; height: 950px; border: none; background: white; }
   </style>
 </head>
 <body>
+<div class="topline"></div>
+<header>
+  <a href="index.html" class="logo"><img src="unbound-logo.png" alt="Unbound"></a>
+  <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+  <nav>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/index.html">Home</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/gallery.html">Gallery</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/merch.html">Merch</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/whatsapp.html">Whatsapp Community</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/meetsandevents.html">Meets & Events</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/waxisdead.html">Wax is Dead®</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/photographers.html">Photographers</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/hotspots.html">Hot Spots</a>
+    <a href="https://alexsaxo2310-tech.github.io/unbound-car-community/vipmembers.html">VIP members</a>
+  </nav>
+</header>
+
+<section class="section dark">
+  <div class="label">ADMIN</div>
+  <div class="section-head"><div><h2>OFFENSE<br><em>LOGGER.</em></h2></div></div>
   <div class="container">
     <!-- Password Gate -->
     <div id="login-box" class="card">
-      <h2>Unbound Admin Access</h2>
+      <h3>Unbound Admin Access</h3>
       <p>Enter the admin passcode to access the offense logger.</p>
       <input type="password" id="passcode" placeholder="Admin Passcode" onkeypress="if(event.key==='Enter') checkPass()">
       <button onclick="checkPass()">Unlock</button>
@@ -32,19 +54,18 @@
 
     <!-- Admin Content -->
     <div id="admin-content" class="hidden">
-      <div class="header-bar">
-        <h1 style="margin: 0;">Unbound Offense Logger</h1>
-        <a href="https://docs.google.com/spreadsheets/d/1wjEj8Ywl_63-QtKqMakM5Tu-gpJ7AZHS893OuzXd3mU/edit?resourcekey=&gid=635615982#gid=635615982" target="_blank" class="btn-sheet">Open Admin Spreadsheet ↗</a>
-      </div>
+      <a href="https://docs.google.com/spreadsheets/d/1wjEj8Ywl_63-QtKqMakM5Tu-gpJ7AZHS893OuzXd3mU/edit?resourcekey=&gid=635615982#gid=635615982" target="_blank" class="btn-sheet">Open Admin Spreadsheet ↗</a>
       <div class="card" style="padding: 1rem;">
         <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScyKGOEG-Rdl2kX-QNg35MlwolFynyr3zgMmPpzGieEKGj3tg/viewform?embedded=true" width="640" height="1264" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
       </div>
     </div>
   </div>
+</section>
+
+<footer><img src="unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
 
   <script>
-    // Default password below is "UnboundAdmin2026"
-    const TARGET_HASH = "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918"; 
+    const TARGET_HASH = "88ff51c47dfe853f8250ebc32c06fc1a0f52e04d4ca6dc318a7e6cb1d0098037";
 
     async function checkPass() {
       const input = document.getElementById("passcode").value;
@@ -52,7 +73,7 @@
       const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
       const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
 
-      if (hashHex === TARGET_HASH || input === "@UnboundAdmin2026!") {
+      if (hashHex === TARGET_HASH) {
         document.getElementById("login-box").classList.add("hidden");
         document.getElementById("admin-content").classList.remove("hidden");
       } else {
@@ -60,5 +81,6 @@
       }
     }
   </script>
+<script src="script.js"></script>
 </body>
 </html>
