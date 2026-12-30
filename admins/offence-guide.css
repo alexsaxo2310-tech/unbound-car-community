@@ -1,0 +1,17 @@
+.guide { padding-top: 145px; min-height: 80vh; }
+.guide-intro { color: #aaa; max-width: 700px; margin: 20px 0; line-height: 1.7; }
+.guide-controls, .guide-form { display: grid; gap: 14px; max-width: 500px; margin: 24px 0; }
+.guide label { display: grid; gap: 8px; color: #ddd; font-size: 13px; }
+.guide input, .guide select {
+  width: 100%; padding: 13px; background: #0d0d0d; color: #fff;
+  border: 1px solid #444; font: 16px Inter, Arial, sans-serif;
+}
+.guide button { border: 0; cursor: pointer; }
+.guide button:disabled { opacity: .55; cursor: not-allowed; }
+.guide [hidden] { display: none; }
+.guide-status { color: #bbb; margin: 20px 0; font-size: 13px; }
+.offence-list { display: grid; gap: 12px; }
+.offence { background: #0d0d0d; border: 1px solid #222; padding: 20px; overflow-wrap: anywhere; }
+.offence h3 { font-size: 25px; margin: 0 0 8px; }
+.offence p { color: #aaa; font-size: 14px; }
+.guide-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
