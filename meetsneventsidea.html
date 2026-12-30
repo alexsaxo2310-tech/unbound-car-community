@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Propose a meet or event to Unbound">
+  <title>Propose a Meet or Event | UNBOUND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .idea-section { padding-top: 150px; max-width: 700px; }
+    .idea-section p { color: #999; font-size: 13px; line-height: 1.7; }
+    .idea-form { display: grid; gap: 18px; margin-top: 30px; }
+    .idea-form label { display: grid; gap: 8px; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #bbb; }
+    .idea-form input, .idea-form select, .idea-form textarea {
+      width: 100%; min-width: 0; padding: 14px; background: #0d0d0d; color: #fff;
+      border: 1px solid #333; font: 16px Inter, Arial, sans-serif; color-scheme: dark;
+    }
+    .idea-form textarea { resize: vertical; }
+    .idea-form button { border: 0; cursor: pointer; justify-self: start; text-transform: uppercase; }
+    .idea-form button:disabled { opacity: .55; cursor: not-allowed; }
+    .idea-form .trap { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <a href="index.html" class="logo"><img src="unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="merch.html">Merch</a>
+      <a href="whatsapp.html">Whatsapp Community</a>
+      <a href="meetsandevents.html">Meets &amp; Events</a>
+      <a href="waxisdead.html">Wax is Dead®</a>
+      <a href="photographers.html">Photographers</a>
+      <a href="hotspots.html">Hot Spots</a>
+      <a href="vipmembers.html">VIP members</a>
+    </nav>
+  </header>
+
+  <main class="section idea-section">
+    <h2>GOT AN<br><em>IDEA?</em></h2>
+    <p>Propose a meet or event and our admins will review it. All fields are required.</p>
+
+    <form class="idea-form" id="ideaForm">
+      <label>Name
+        <input name="name" type="text" maxlength="80" autocomplete="name" required>
+      </label>
+      <label>Instagram tag
+        <input name="instagram" type="text" maxlength="31" placeholder="@yourtag" pattern="@?[A-Za-z0-9._]{1,30}" title="Letters, numbers, dots and underscores only" required>
+      </label>
+      <label>Meet or event
+        <select name="type" required>
+          <option value="">Choose one</option>
+          <option>Meet</option>
+          <option>Event</option>
+        </select>
+      </label>
+      <label>Cars, motorbikes or both
+        <select name="vehicles" required>
+          <option value="">Choose one</option>
+          <option>Cars</option>
+          <option>Motorbikes</option>
+          <option>Cars &amp; Motorbikes</option>
+        </select>
+      </label>
+      <label>Date
+        <input name="date" type="date" required>
+      </label>
+      <label>Time
+        <input name="time" type="time" required>
+      </label>
+      <label>What do you have in mind?
+        <textarea name="description" rows="6" maxlength="1500" required></textarea>
+      </label>
+      <input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn white">Send my idea</button>
+    </form>
+    <p id="status" role="status"></p>
+  </main>
+
+  <footer><img src="unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
+  <script src="script.js"></script>
+  <script src="meet-ideas-config.js"></script>
+  <script>
+    const form = document.getElementById('ideaForm');
+    const statusText = document.getElementById('status');
+    const now = new Date();
+    form.elements.date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+    function showStatus(message, color) {
+      statusText.textContent = message;
+      statusText.style.color = color;
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      if (data.website) return; // only bots fill the hidden field
+      if (!MEET_IDEAS_URL) {
+        showStatus('This form is not connected yet. Please try again later.', '#ff6b6b');
+        return;
+      }
+
+      const button = form.querySelector('button');
+      button.disabled = true;
+      showStatus('Sending…', '#aaa');
+      try {
+        const response = await fetch(MEET_IDEAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...data, action: 'submit' })
+        });
+        const result = await response.json();
+        if (result.status !== 'success') throw new Error(result.message);
+        form.reset();
+        showStatus('Thanks! Your idea has been sent to the admins.', '#5ccc7f');
+      } catch (error) {
+        showStatus(error.message || 'Could not send your idea. Please try again.', '#ff6b6b');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

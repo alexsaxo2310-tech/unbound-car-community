@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Meet &amp; Event Review | UNBOUND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .review { padding-top: 145px; min-height: 80vh; }
+    .review form { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .review input { padding: 13px; background: #0d0d0d; color: #fff; border: 1px solid #333; font: 16px Inter, Arial, sans-serif; }
+    .review button { border: 0; cursor: pointer; text-transform: uppercase; }
+    .review button:disabled { opacity: .55; cursor: not-allowed; }
+    #status { color: #aaa; font-size: 13px; }
+    .ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 18px; }
+    .idea { border: 1px solid #222; background: #0d0d0d; padding: 24px; overflow-wrap: anywhere; }
+    .idea h3 { margin: 0 0 12px; font-size: 30px; }
+    .idea p { color: #aaa; font-size: 13px; line-height: 1.7; white-space: pre-wrap; }
+    .idea small { color: #666; font-size: 11px; }
+    .idea a { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="adminslinks.html">Admin Tools</a>
+      <a href="../meetsandevents.html">Meets &amp; Events</a>
+    </nav>
+  </header>
+
+  <main class="section review">
+    <h2>MEET<br><em>IDEAS.</em></h2>
+    <form id="loginForm">
+      <input id="password" type="password" placeholder="Admin password" aria-label="Admin password" autocomplete="current-password" required>
+      <button type="submit" class="btn white">View / refresh ideas</button>
+    </form>
+    <p id="status" role="status"></p>
+    <div class="ideas" id="ideas"></div>
+  </main>
+
+  <footer><img src="../unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
+  <script src="../script.js"></script>
+  <script src="../meet-ideas-config.js"></script>
+  <script>
+    const form = document.getElementById('loginForm');
+    const statusText = document.getElementById('status');
+    const list = document.getElementById('ideas');
+
+    // textContent keeps submitted text from being treated as HTML
+    function element(tag, text) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    }
+
+    function card(idea) {
+      const article = document.createElement('article');
+      article.className = 'idea';
+      const handle = idea.instagram.replace(/^@/, '');
+      const link = element('a', '@' + handle);
+      link.href = 'https://www.instagram.com/' + encodeURIComponent(handle) + '/';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const who = element('p', idea.name + ' · ');
+      who.append(link);
+      const date = idea.date.split('-').reverse().join('/');
+      article.append(
+        element('h3', idea.type + ' · ' + idea.vehicles),
+        element('p', date + ' at ' + idea.time),
+        who,
+        element('p', idea.description),
+        element('small', 'Submitted ' + idea.submitted)
+      );
+      return article;
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      list.replaceChildren();
+      if (!MEET_IDEAS_URL) {
+        statusText.textContent = 'Not connected yet: add the web app URL to meet-ideas-config.js.';
+        return;
+      }
+      const button = form.querySelector('button');
+      button.disabled = true;
+      statusText.textContent = 'Loading…';
+      try {
+        const response = await fetch(MEET_IDEAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'list', password: document.getElementById('password').value })
+        });
+        const result = await response.json();
+        if (result.status !== 'success') throw new Error(result.message);
+        statusText.textContent = result.ideas.length ? result.ideas.length + ' idea(s), newest first.' : 'No ideas yet.';
+        list.append(...result.ideas.map(card));
+      } catch (error) {
+        statusText.textContent = error.message || 'Could not load ideas. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
