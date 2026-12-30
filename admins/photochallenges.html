@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daily car and motorbike photo challenge templates for Unbound admins">
+  <title>Daily Photo Challenges | UNBOUND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .templates { padding-top: 145px; }
+    .day-heading { max-width: 1240px; margin: 0 auto 24px; font-size: 32px; }
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .template-card { border: 1px solid #222; background: #0d0d0d; padding: 28px; }
+    .template-card h3 { margin: 0 0 18px; font-size: 32px; line-height: .95; }
+    .template-card textarea {
+      display: block;
+      width: 100%;
+      min-height: 200px;
+      padding: 16px;
+      margin-bottom: 18px;
+      border: 1px solid #333;
+      background: #050505;
+      color: #ddd;
+      font: 400 14px/1.7 Inter, sans-serif;
+      resize: vertical;
+    }
+    .template-card button { border: 0; cursor: pointer; }
+    .copy-status { display: block; min-height: 1.7em; margin-top: 10px; color: #aaa; font-size: 12px; }
+    @media (max-width: 850px) {
+      .templates { padding-top: 125px; }
+      .template-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../merch.html">Merch</a>
+      <a href="../whatsapp.html">Whatsapp Community</a>
+      <a href="../meetsandevents.html">Meets &amp; Events</a>
+      <a href="../waxisdead.html">Wax is Dead®</a>
+      <a href="../photographers.html">Photographers</a>
+      <a href="../hotspots.html">Hot Spots</a>
+      <a href="../vipmembers.html">VIP members</a>
+    </nav>
+  </header>
+
+  <main class="section dark templates">
+    <div class="label">ADMIN HUB</div>
+    <div class="section-head">
+      <div><h2>DAILY PHOTO<br><em>CHALLENGES</em></h2></div>
+      <p>Pick one of today's five challenges and copy it into the WhatsApp community. Challenges change at midnight in your device's local time.</p>
+    </div>
+    <h3 class="day-heading" id="day-heading" aria-live="polite"></h3>
+    <div class="template-grid" id="challenges"></div>
+    <noscript>Enable JavaScript to see today's photo challenges.</noscript>
+  </main>
+
+  <div style="padding: 30px 6%;"><a href="adminslinks.html" class="btn white">Back to Admins Tools</a></div>
+  <footer>
+    <img src="../unbound-logo.png" alt="Unbound">
+    <div>© <span id="year"></span> UNBOUND</div>
+    <div>UNITED BY PASSION • DRIVEN BY RESPECT</div>
+  </footer>
+  <script src="../script.js"></script>
+  <script src="photochallenges.js"></script>
+</body>
+</html>
