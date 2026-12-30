@@ -3,13 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin Login | Unbound</title>
-  <script>
-    window.location.replace('https://script.google.com/macros/s/AKfycbwGDnXBzIeMT2EMaaZvxqDNNMA7tfN2JP13PP-sWQqnbM58r2sT1vIUwLDqOmyx5MhJ/exec?page=admin');
-  </script>
+  <title>Guidelines Admin — UNBOUND</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    .login-section {
+      min-height: calc(100vh - 185px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 185px;
+      padding-bottom: 115px;
+    }
+    .login-card {
+      background: #0d0d0d;
+      border: 1px solid #222;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    .login-card h1 {
+      font: 700 42px "Barlow Condensed", sans-serif;
+      line-height: .9;
+      margin-bottom: 1rem;
+    }
+    .login-card h1 em { color: #858585; font-style: normal; }
+    .login-card p { color: #888; font-size: 12px; margin-bottom: 1.75rem; }
+    .login-card input {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 1rem;
+      background: #050505;
+      border: 1px solid #333;
+      color: #fff;
+      font: 500 12px Inter, sans-serif;
+    }
+    .login-card button {
+      width: 100%;
+      padding: 15px 20px;
+      background: #fff;
+      border: 0;
+      color: #000;
+      font: 800 10px Inter, sans-serif;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-  <p>Opening the admin login…</p>
-  <p><a href="https://script.google.com/macros/s/AKfycbwGDnXBzIeMT2EMaaZvxqDNNMA7tfN2JP13PP-sWQqnbM58r2sT1vIUwLDqOmyx5MhJ/exec?page=admin">Click here if the page doesn't open.</a></p>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../merch.html">Merch</a>
+      <a href="../whatsapp.html">Whatsapp Community</a>
+      <a href="../meetsandevents.html">Meets &amp; Events</a>
+      <a href="../waxisdead.html">Wax is Dead®</a>
+      <a href="../photographers.html">Photographers</a>
+      <a href="../hotspots.html">Hot Spots</a>
+      <a href="../vipmembers.html">VIP members</a>
+    </nav>
+  </header>
+
+  <section class="login-section section dark">
+    <div class="login-card">
+      <h1>GUIDELINES<br><em>ADMIN</em></h1>
+      <p>Sign in to add a guideline.</p>
+
+      <form method="post" action="https://script.google.com/macros/s/AKfycbwGDnXBzIeMT2EMaaZvxqDNNMA7tfN2JP13PP-sWQqnbM58r2sT1vIUwLDqOmyx5MhJ/exec">
+        <input name="username" placeholder="Username"
+               autocomplete="username" aria-label="Username" required>
+        <input name="password" type="password" placeholder="Password"
+               autocomplete="current-password" aria-label="Password" required>
+        <button type="submit">SIGN IN</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <img src="../unbound-logo.png" alt="Unbound">
+    <div>© <span id="year"></span> UNBOUND</div>
+    <div>UNITED BY PASSION • DRIVEN BY RESPECT</div>
+  </footer>
+
+  <script src="../script.js"></script>
 </body>
 </html>
