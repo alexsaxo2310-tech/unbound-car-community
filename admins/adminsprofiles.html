@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Admin Profiles | UNBOUND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .profiles { padding-top: 145px; min-height: 80vh; }
+    .panel { max-width: 560px; margin: 30px auto 0; padding: 30px; background: #0d0d0d; border: 1px solid #222; }
+    .panel h3 { margin: 0 0 18px; font-size: 32px; }
+    .panel form { display: grid; gap: 14px; }
+    .panel label { display: grid; gap: 6px; color: #888; font-size: 12px; }
+    .panel input, .panel textarea { width: 100%; padding: 13px; background: #050505; color: #fff; border: 1px solid #333; font: 16px Inter, Arial, sans-serif; }
+    .panel textarea { min-height: 120px; resize: vertical; }
+    .profiles button { border: 0; cursor: pointer; text-transform: uppercase; }
+    .profiles button:disabled { opacity: .55; cursor: not-allowed; }
+    .profiles [hidden] { display: none; }
+    .profile-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid #222; }
+    .profile-row span { flex: 1; min-width: 180px; overflow-wrap: anywhere; font-size: 13px; }
+    #status { max-width: 560px; margin: 20px auto 0; color: #aaa; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="adminslinks.html">Admin Tools</a>
+      <a href="../meetsandevents.html">Meets &amp; Events</a>
+    </nav>
+  </header>
+
+  <main class="section dark profiles">
+    <div class="label">ADMIN</div>
+    <div class="section-head"><div><h2>ADMIN<br><em>PROFILES.</em></h2></div></div>
+
+    <div class="panel" id="loginBox">
+      <h3>Unbound Admin Access</h3>
+      <form id="loginForm">
+        <input name="username" placeholder="Username" aria-label="Username" autocomplete="username" required>
+        <input name="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+        <button type="submit" class="btn white">Sign in</button>
+      </form>
+    </div>
+
+    <div id="adminContent" hidden>
+      <div class="panel">
+        <h3 id="formTitle">Add your profile</h3>
+        <form id="profileForm">
+          <label>Profile picture<input name="photoFile" type="file" accept="image/*" required></label>
+          <label>Name<input name="name" maxlength="60" required></label>
+          <label>Instagram (optional)<input name="instagram" maxlength="100" placeholder="@yourname"></label>
+          <label>TikTok (optional)<input name="tiktok" maxlength="100" placeholder="@yourname"></label>
+          <label>Car / motorbike make<input name="make" maxlength="40" required></label>
+          <label>Car / motorbike model<input name="model" maxlength="60" required></label>
+          <label>Year<input name="year" type="number" min="1886" inputmode="numeric" required></label>
+          <label>Engine size<input name="engine" maxlength="20" placeholder="e.g. 2.0L or 600cc" required></label>
+          <label>A little introduction about yourself<textarea name="intro" maxlength="600" required></textarea></label>
+          <button type="submit" class="btn white">Save profile</button>
+          <button type="button" class="btn white" id="cancelEdit" hidden>Cancel edit</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>Current profiles</h3>
+        <div id="profileList"></div>
+        <button type="button" class="btn white" id="signOut">Sign out</button>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+
+  <div style="padding: 30px 6%;"><a href="adminslinks.html" class="btn white">Back to Admins Tools</a></div>
+  <footer><img src="../unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
+  <script src="../script.js"></script>
+  <script src="../meet-ideas-config.js"></script>
+  <script src="../admin-profiles-config.js"></script>
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const loginBox = document.getElementById('loginBox');
+    const adminContent = document.getElementById('adminContent');
+    const profileForm = document.getElementById('profileForm');
+    const profileList = document.getElementById('profileList');
+    const statusText = document.getElementById('status');
+    const cancelEdit = document.getElementById('cancelEdit');
+    const FIELDS = ['name', 'instagram', 'tiktok', 'make', 'model', 'year', 'engine', 'intro'];
+    let token = '';
+    let editingId = '';
+
+    async function post(url, body) {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+      const result = await response.json();
+      if (result.status === 'expired') signOut();
+      if (result.status !== 'success') throw new Error(result.message);
+      return result;
+    }
+
+    // Shrinks large phone photos before uploading them.
+    async function toJpeg(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode().catch(() => { throw new Error('That photo could not be read. Try a JPG or PNG.'); });
+        const scale = Math.min(1, 1200 / Math.max(image.width, image.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(image.width * scale);
+        canvas.height = Math.round(image.height * scale);
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#fff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function resetForm() {
+      editingId = '';
+      profileForm.reset();
+      profileForm.elements.photoFile.required = true;
+      document.getElementById('formTitle').textContent = 'Add your profile';
+      cancelEdit.hidden = true;
+    }
+
+    function edit(profile) {
+      resetForm();
+      editingId = profile.id;
+      FIELDS.forEach(field => { profileForm.elements[field].value = profile[field]; });
+      profileForm.elements.photoFile.required = false;
+      document.getElementById('formTitle').textContent = 'Edit profile (leave picture empty to keep it)';
+      cancelEdit.hidden = false;
+      profileForm.scrollIntoView();
+    }
+
+    function listRow(profile) {
+      const row = document.createElement('div');
+      row.className = 'profile-row';
+      const name = document.createElement('span');
+      name.textContent = profile.name + ' · ' + profile.make + ' ' + profile.model;
+      row.append(name);
+      for (const [label, action] of [['Edit', () => edit(profile)], ['Delete', () => remove(profile)]]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn white';
+        button.textContent = label;
+        button.addEventListener('click', action);
+        row.append(button);
+      }
+      return row;
+    }
+
+    async function loadProfiles() {
+      const result = await post(ADMIN_PROFILES_URL, { action: 'list' });
+      if (token) profileList.replaceChildren(...result.profiles.map(listRow));
+    }
+
+    async function remove(profile) {
+      if (!confirm('Delete the profile for ' + profile.name + '? This cannot be undone.')) return;
+      statusText.textContent = 'Deleting…';
+      try {
+        await post(ADMIN_PROFILES_URL, { action: 'delete', id: profile.id, token });
+        if (editingId === profile.id) resetForm();
+        await loadProfiles();
+        statusText.textContent = 'Profile deleted.';
+      } catch (error) {
+        statusText.textContent = error.message || 'Could not delete the profile. Please try again.';
+      }
+    }
+
+    function signOut() {
+      token = '';
+      resetForm();
+      profileList.replaceChildren();
+      adminContent.hidden = true;
+      loginBox.hidden = false;
+      statusText.textContent = '';
+    }
+
+    loginForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!MEET_LOGIN_URL || !ADMIN_PROFILES_URL) {
+        statusText.textContent = 'Not connected yet: add the web app URL to admin-profiles-config.js.';
+        return;
+      }
+      const button = loginForm.querySelector('button');
+      button.disabled = true;
+      statusText.textContent = 'Signing in…';
+      try {
+        token = (await post(MEET_LOGIN_URL, Object.fromEntries(new FormData(loginForm)))).token;
+        loginForm.reset();
+        loginBox.hidden = true;
+        adminContent.hidden = false;
+        statusText.textContent = '';
+        await loadProfiles();
+      } catch (error) {
+        statusText.textContent = error.message || 'Could not sign in. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    profileForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = profileForm.querySelector('[type="submit"]');
+      button.disabled = true;
+      statusText.textContent = 'Saving…';
+      try {
+        const data = { action: 'save', token, id: editingId };
+        FIELDS.forEach(field => { data[field] = profileForm.elements[field].value; });
+        const file = profileForm.elements.photoFile.files[0];
+        if (file) data.photo = await toJpeg(file);
+        await post(ADMIN_PROFILES_URL, data);
+        resetForm();
+        await loadProfiles();
+        statusText.textContent = 'Profile saved. It now shows on the home page.';
+      } catch (error) {
+        statusText.textContent = error.message || 'Could not save the profile. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    cancelEdit.addEventListener('click', resetForm);
+    document.getElementById('signOut').addEventListener('click', signOut);
+  </script>
+</body>
+</html>
