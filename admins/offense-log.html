@@ -12,10 +12,11 @@
     .container { max-width: 1240px; margin: 45px auto 0; }
     .card { background: #0d0d0d; padding: 30px; border: 1px solid #222; font-size: 13px; color: #888; }
     .card h3 { font-size: 35px; line-height: .9; color: #f5f5f5; margin: 0 0 15px; }
-    #passcode { width: 280px; max-width: 100%; padding: 14px 16px; margin: 0 8px 8px 0; font: 500 13px Inter, Arial, sans-serif; border: 1px solid #333; background: #050505; color: #fff; outline: none; }
-    #passcode:focus { border-color: #777; }
+    #login-box input { width: 280px; max-width: 100%; padding: 14px 16px; margin: 0 8px 8px 0; font: 500 13px Inter, Arial, sans-serif; border: 1px solid #333; background: #050505; color: #fff; outline: none; }
+    #login-box input:focus { border-color: #777; }
     #login-box button, .btn-sheet { padding: 15px 20px; font: 800 10px Inter, Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; border: 0; background: #fff; color: #000; cursor: pointer; }
     #login-box button:hover, .btn-sheet:hover { background: #bdbdbd; }
+    #login-box button:disabled { opacity: .55; cursor: not-allowed; }
     .btn-sheet { display: inline-block; margin-bottom: 18px; }
     .hidden { display: none; }
     iframe { display: block; width: 100%; height: 950px; border: none; background: white; }
@@ -43,20 +44,22 @@
   <div class="label">ADMIN</div>
   <div class="section-head"><div><h2>OFFENSE<br><em>LOGGER.</em></h2></div></div>
   <div class="container">
-    <!-- Password Gate -->
     <div id="login-box" class="card">
       <h3>Unbound Admin Access</h3>
-      <p>Enter the admin passcode to access the offense logger.</p>
-      <input type="password" id="passcode" placeholder="Admin Passcode" onkeypress="if(event.key==='Enter') checkPass()">
-      <button onclick="checkPass()">Unlock</button>
-      <p id="error" style="color: #ef4444; display: none; margin-top: 1rem;">Incorrect passcode.</p>
+      <p>Sign in with your admin account to access the offense logger.</p>
+      <form id="loginForm">
+        <input name="username" placeholder="Username" autocomplete="username" aria-label="Username" required>
+        <input name="password" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+        <button type="submit">Sign in</button>
+      </form>
+      <p id="status" role="status" style="margin-top: 1rem;"></p>
     </div>
 
-    <!-- Admin Content -->
     <div id="admin-content" class="hidden">
-      <a href="https://docs.google.com/spreadsheets/d/1wjEj8Ywl_63-QtKqMakM5Tu-gpJ7AZHS893OuzXd3mU/edit?resourcekey=&gid=635615982#gid=635615982" target="_blank" class="btn-sheet">Open Admin Spreadsheet ↗</a>
+      <a href="https://docs.google.com/spreadsheets/d/1wjEj8Ywl_63-QtKqMakM5Tu-gpJ7AZHS893OuzXd3mU/edit?resourcekey=&gid=635615982#gid=635615982" target="_blank" rel="noopener noreferrer" class="btn-sheet">Open Admin Spreadsheet ↗</a>
+      <button type="button" id="signOut" class="btn-sheet">Sign out</button>
       <div class="card" style="padding: 1rem;">
-        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScyKGOEG-Rdl2kX-QNg35MlwolFynyr3zgMmPpzGieEKGj3tg/viewform?embedded=true" width="640" height="1264" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+        <iframe id="offense-form" data-src="https://docs.google.com/forms/d/e/1FAIpQLScyKGOEG-Rdl2kX-QNg35MlwolFynyr3zgMmPpzGieEKGj3tg/viewform?embedded=true" title="Offense logger form" width="640" height="1264" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
       </div>
     </div>
   </div>
@@ -65,22 +68,51 @@
 <div style="padding: 30px 6%;"><a href="adminslinks.html" class="btn white">Back to Admins Tools</a></div>
 <footer><img src="../unbound-logo.png" alt="Unbound"><div>© <span id="year"></span> UNBOUND</div><div>UNITED BY PASSION • DRIVEN BY RESPECT</div></footer>
 
+  <script src="../meet-ideas-config.js"></script>
   <script>
-    const TARGET_HASH = "88ff51c47dfe853f8250ebc32c06fc1a0f52e04d4ca6dc318a7e6cb1d0098037";
+    const loginForm = document.getElementById('loginForm');
+    const loginBox = document.getElementById('login-box');
+    const adminContent = document.getElementById('admin-content');
+    const statusText = document.getElementById('status');
+    const offenseForm = document.getElementById('offense-form');
 
-    async function checkPass() {
-      const input = document.getElementById("passcode").value;
-      const msgBuffer = new TextEncoder().encode(input);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
-      const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
-
-      if (hashHex === TARGET_HASH) {
-        document.getElementById("login-box").classList.add("hidden");
-        document.getElementById("admin-content").classList.remove("hidden");
-      } else {
-        document.getElementById("error").style.display = "block";
+    loginForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!MEET_LOGIN_URL) {
+        statusText.textContent = 'The sign-in service is not connected. Contact an admin.';
+        return;
       }
-    }
+      const button = loginForm.querySelector('button');
+      button.disabled = true;
+      statusText.textContent = 'Signing in…';
+      try {
+        const response = await fetch(MEET_LOGIN_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(Object.fromEntries(new FormData(loginForm)))
+        });
+        if (!response.ok) throw new Error('Sign-in request failed. Please try again.');
+        const result = await response.json();
+        if (result.status !== 'success') throw new Error(result.message || 'Could not sign in. Please try again.');
+        if (!result.token) throw new Error('Sign-in did not return a session. Please try again.');
+        loginForm.reset();
+        statusText.textContent = '';
+        offenseForm.src = offenseForm.dataset.src;
+        loginBox.classList.add('hidden');
+        adminContent.classList.remove('hidden');
+      } catch (error) {
+        statusText.textContent = error.message || 'Could not sign in. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.getElementById('signOut').addEventListener('click', () => {
+      offenseForm.removeAttribute('src');
+      adminContent.classList.add('hidden');
+      loginBox.classList.remove('hidden');
+      statusText.textContent = 'Signed out.';
+    });
   </script>
 <script src="../script.js"></script>
 </body>
