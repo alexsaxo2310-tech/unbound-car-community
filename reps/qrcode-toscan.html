@@ -3,204 +3,118 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scan to Follow @uk.unbound | Unbound UK</title>
-  <!-- Working QR Code Generator Library -->
-  <script src="https://cloudflare.com"></script>
+  <meta name="description" content="Scan the Unbound UK QR code to follow the community on Instagram">
+  <title>SCAN TO JOIN — UNBOUND UK Car Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
   <style>
-    :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --border: #2a2f3b;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #ef4444; /* Change this to match Unbound's brand colour */
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+    .qr-page { padding-top: 145px; }
+    .qr-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
-      text-align: center;
+      gap: 18px;
+      max-width: 900px;
+      margin: 0 auto;
     }
-
-    .top-nav {
-      width: 100%;
-      max-width: 400px;
-      text-align: left;
-      margin-bottom: 16px;
+    .qr-image {
+      padding: 24px;
+      border: 1px solid #222;
+      background: #0d0d0d;
     }
-
-    .back-link {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-
-    .back-link:hover {
-      color: var(--text);
-    }
-
-    .qr-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 22px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .club-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .sub {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 22px;
-    }
-
-    /* High-contrast white frame ensures instant camera scanning */
-    .qr-wrapper {
-      background: #ffffff;
-      padding: 18px;
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    #qrcode img, #qrcode canvas {
-      display: block;
-      max-width: 100%;
-      height: auto;
-    }
-
-    .handle-display {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-      margin-bottom: 16px;
-      color: #ffffff;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn {
+    .qr-image img {
       display: block;
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
+      max-height: 480px;
+      object-fit: contain;
+    }
+    .qr-details {
+      padding: 28px;
+      border: 1px solid #222;
+      background: #0d0d0d;
+    }
+    .qr-details h3 {
+      margin: 0 0 14px;
+      font-size: 35px;
+      line-height: .9;
+    }
+    .qr-details p {
+      margin: 0 0 24px;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .qr-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .qr-copy {
+      border: 1px solid #666;
+      background: transparent;
+      color: #fff;
       cursor: pointer;
-      border: none;
-      transition: opacity 0.15s ease;
+      font-family: inherit;
     }
-
-    .btn:active {
-      opacity: 0.85;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: #232732;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .tip-note {
-      margin-top: 18px;
-      font-size: 0.8rem;
-      color: var(--muted);
+    @media (max-width: 850px) {
+      .qr-page { padding-top: 125px; }
+      .qr-content { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../merch.html">Merch</a>
+      <a href="../whatsapp.html">Whatsapp Community</a>
+      <a href="../meetsandevents.html">Meets &amp; Events</a>
+      <a href="../waxisdead.html">Wax is Dead®</a>
+      <a href="../photographers.html">Photographers</a>
+      <a href="../hotspots.html">Hot Spots</a>
+      <a href="../vipmembers.html">VIP members</a>
+    </nav>
+  </header>
 
-  <div class="top-nav">
-    <a href="reps-links.html" class="back-link">&larr; Back to Rep Hub</a>
-  </div>
-
-  <div class="qr-card">
-    <div class="club-tag">Unbound UK Car Community</div>
-    <h1>Scan to Join Us</h1>
-    <p class="sub">Point your phone camera at the code to open our Instagram</p>
-
-    <div class="qr-wrapper">
-      <div id="qrcode"></div>
+  <main class="section dark qr-page">
+    <div class="label">UNBOUND UK CAR COMMUNITY</div>
+    <div class="section-head">
+      <div><h2>SCAN TO<br><em>JOIN US.</em></h2></div>
+      <p>Point your phone camera at the code to open @uk.unbound on Instagram.</p>
     </div>
 
-    <div class="handle-display">@uk.unbound</div>
-
-    <div class="btn-group">
-      <a href="https://www.instagram.com/uk.unbound?gwpx=aXBxMnl5ZW52MXZr" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        Open Instagram Directly
-      </a>
-      <button type="button" class="btn btn-secondary" id="copyBtn" onclick="copyHandle()">
-        Copy Handle (@uk.unbound)
-      </button>
+    <div class="qr-content">
+      <div class="qr-image">
+        <img src="../unboundqrcode.jpg" alt="QR code to follow @uk.unbound on Instagram">
+      </div>
+      <div class="qr-details">
+        <h3>FOLLOW<br>@UK.UNBOUND</h3>
+        <p>Join the Unbound UK community on Instagram, see what we're building, and stay connected with the crew.</p>
+        <div class="qr-actions">
+          <a href="https://www.instagram.com/uk.unbound?gwpx=aXBxMnl5ZW52MXZr" target="_blank" rel="noopener noreferrer" class="btn white">Open Instagram</a>
+          <button type="button" class="btn qr-copy" id="copyBtn">Copy Handle</button>
+        </div>
+      </div>
     </div>
+  </main>
 
-    <p class="tip-note">Rep Tip: Turn your screen brightness up when scanning outdoors.</p>
-  </div>
-
+  <footer>
+    <img src="../unbound-logo.png" alt="Unbound">
+    <div>© <span id="year"></span> UNBOUND</div>
+    <div>UNITED BY PASSION • DRIVEN BY RESPECT</div>
+  </footer>
+  <script src="../script.js"></script>
   <script>
-    const targetUrl = "https://www.instagram.com/uk.unbound?gwpx=aXBxMnl5ZW52MXZr";
-
-    // Generate QR Code linking directly to your @uk.unbound referral URL
-    new QRCode(document.getElementById("qrcode"), {
-      text: targetUrl,
-      width: 220,
-      height: 220,
-      colorDark: "#000000",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.M
+    const copyButton = document.getElementById('copyBtn');
+    copyButton.addEventListener('click', async () => {
+      await navigator.clipboard.writeText('@uk.unbound');
+      copyButton.textContent = 'Copied @uk.unbound!';
+      setTimeout(() => {
+        copyButton.textContent = 'Copy Handle';
+      }, 2000);
     });
-
-    // Copy handle helper for DMs or manual sharing
-    function copyHandle() {
-      navigator.clipboard.writeText("@uk.unbound").then(function() {
-        const btn = document.getElementById("copyBtn");
-        btn.textContent = "Copied @uk.unbound!";
-        setTimeout(() => {
-          btn.textContent = "Copy Handle (@uk.unbound)";
-        }, 2000);
-      });
-    }
   </script>
 </body>
 </html>
