@@ -3,229 +3,174 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rep Outreach Tips | Unbound UK</title>
+  <meta name="description" content="Practical ways to welcome drivers and grow the Unbound community online and at meets.">
+  <title>REP OUTREACH TIPS — UNBOUND UK Car Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
   <style>
-    :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --border: #2a2f3b;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #ef4444; /* Change this to match Unbound's brand colour */
-      --accent-soft: rgba(239, 68, 68, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 20px 16px 48px;
-    }
-
-    .container {
-      max-width: 680px;
+    .rep-tips { padding-top: 145px; }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 1240px;
       margin: 0 auto;
     }
-
-    .back-link {
-      display: inline-block;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      margin-bottom: 20px;
+    .tip-card {
+      border: 1px solid #222;
+      background: #0d0d0d;
+      padding: 24px;
     }
-
-    .back-link:hover {
-      color: var(--text);
+    .tip-card .label { display: block; margin-bottom: 12px; }
+    .tip-card h3 {
+      margin: 0 0 14px;
+      font-size: 32px;
+      line-height: .95;
     }
-
-    header {
-      margin-bottom: 28px;
+    .tip-card p, .tip-card ul {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.7;
     }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h2 {
-      font-size: 1.2rem;
-      margin-bottom: 12px;
-    }
-
-    ul {
-      padding-left: 20px;
-      color: #d1d5db;
-    }
-
-    li {
-      margin-bottom: 10px;
-    }
-
-    li strong {
-      color: var(--text);
-    }
-
+    .tip-card ul { padding-left: 20px; }
+    .tip-card li { margin-bottom: 10px; }
+    .tip-card li:last-child { margin-bottom: 0; }
+    .tip-card strong { color: #f5f5f5; }
     .quote-box {
-      background: #12141a;
-      border-left: 3px solid var(--accent);
-      padding: 12px 14px;
-      margin-top: 12px;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.92rem;
-      color: #e5e7eb;
+      margin-top: 18px;
+      padding: 16px;
+      border-left: 2px solid #777;
+      background: #121212;
+      color: #ddd;
+      font-size: 13px;
+      line-height: 1.7;
     }
-
     .quote-label {
       display: block;
-      font-size: 0.75rem;
+      margin-bottom: 6px;
+      color: #888;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
-      font-weight: 600;
     }
-
     .do-dont {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-top: 10px;
+      margin-top: 16px;
     }
-
-    @media (min-width: 540px) {
-      .do-dont {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
     .do-box, .dont-box {
-      background: #12141a;
-      padding: 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      padding: 16px;
+      border: 1px solid #222;
+      background: #121212;
     }
-
-    .do-box h3 {
-      color: #34d399;
-      font-size: 0.95rem;
-      margin-bottom: 8px;
+    .do-box h4, .dont-box h4 {
+      margin: 0 0 10px;
+      font: 700 20px "Barlow Condensed", Impact, sans-serif;
+      text-transform: uppercase;
     }
-
-    .dont-box h3 {
-      color: #f87171;
-      font-size: 0.95rem;
-      margin-bottom: 8px;
+    .do-box h4 { color: #aaa; }
+    .dont-box h4 { color: #777; }
+    .do-box ul, .dont-box ul { font-size: 12px; }
+    @media (max-width: 850px) {
+      .rep-tips { padding-top: 125px; }
+      .tips-grid { grid-template-columns: 1fr; }
     }
-
-    .do-box ul, .dont-box ul {
-      font-size: 0.88rem;
-      padding-left: 16px;
+    @media (max-width: 500px) {
+      .do-dont { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <a href="reps-links.html" class="back-link">&larr; Back to Rep Hub</a>
+  <div class="topline"></div>
+  <header>
+    <a href="../index.html" class="logo"><img src="../unbound-logo.png" alt="Unbound"></a>
+    <button class="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../merch.html">Merch</a>
+      <a href="../whatsapp.html">Whatsapp Community</a>
+      <a href="../meetsandevents.html">Meets &amp; Events</a>
+      <a href="../waxisdead.html">Wax is Dead®</a>
+      <a href="../photographers.html">Photographers</a>
+      <a href="../hotspots.html">Hot Spots</a>
+      <a href="../vipmembers.html">VIP members</a>
+    </nav>
+  </header>
 
-    <header>
-      <h1>Rep Outreach &amp; Approach Tips</h1>
-      <p class="subtitle">How to connect with drivers on Instagram, TikTok, and at UK meets without sounding like a spam bot.</p>
-    </header>
-
-    <!-- Rule 1 -->
-    <div class="card">
-      <span class="badge">The Golden Rule</span>
-      <h2>Break the "My Car Isn't Modified Enough" Barrier</h2>
-      <p style="color: #d1d5db; font-size: 0.95rem;">
-        Unbound welcomes <strong>all makes, models, and stock daily drivers</strong>. Many people feel intimidated at meets or think they can't join a car club unless they have coilovers and a remap. Your main job is making them feel welcome from day one.
-      </p>
-      <div class="quote-box">
-        <span class="quote-label">If someone says: "Oh, it's just a stock daily..."</span>
-        "That's literally why we started Unbound. We're about good people and clean cars—you don't need a massive build list to roll with us."
-      </div>
+  <main class="section dark rep-tips">
+    <div class="label">REP HUB</div>
+    <div class="section-head">
+      <div><h2>REP<br><em>OUTREACH.</em></h2></div>
+      <p>Practical ways to welcome drivers and grow the Unbound community online and at meets.</p>
     </div>
 
-    <!-- Social Media Tips -->
-    <div class="card">
-      <span class="badge">Instagram &amp; TikTok</span>
-      <h2>Approaching Drivers Online</h2>
-      <ul>
-        <li><strong>Engage before you DM:</strong> Like 2–3 of their recent posts and leave a genuine comment first. Cold DMs from strangers often sit in message requests unread.</li>
-        <li><strong>Compliment effort, not money:</strong> Mention how clean their paintwork looks, a great photo location, or a subtle OEM+ touch rather than just big-budget mods.</li>
-        <li><strong>Keep DMs short and human:</strong> Nobody reads a 4-paragraph sales pitch. Ask a quick question about their car first, then mention <strong>@uk.unbound</strong> once they reply.</li>
-        <li><strong>Use Stories for "Spots":</strong> If you see a clean car at a meet or on your feed, share it to your story, tag the owner, and tag <strong>@uk.unbound</strong>. People almost always repost when someone appreciates their car.</li>
-      </ul>
-    </div>
-
-    <!-- In-Person Tips -->
-    <div class="card">
-      <span class="badge">Meets &amp; Shows</span>
-      <h2>Approaching People in Person</h2>
-      <ul>
-        <li><strong>Look for people standing solo:</strong> First-timers often hang back by their cars unsure who to talk to. Walk over, introduce yourself, and ask what they're driving.</li>
-        <li><strong>Ask easy opener questions:</strong> <em>"How long have you had it?"</em> or <em>"Have you got any plans for it?"</em> works way better than immediately pitching the club.</li>
-        <li><strong>Use the Pocket QR Page:</strong> Car parks are loud and windy. Don't make people try to spell usernames—pull up the QR code page on your phone so they can scan straight to <strong>@uk.unbound</strong>.</li>
-      </ul>
-    </div>
-
-    <!-- Quick Do's and Don'ts -->
-    <div class="card">
-      <span class="badge">Etiquette</span>
-      <h2>Quick Do's &amp; Don'ts</h2>
-      <div class="do-dont">
-        <div class="do-box">
-          <h3>Do This</h3>
-          <ul>
-            <li>Personalise your copy-paste templates with their name or car model.</li>
-            <li>Respect meet rules (no revving, banging limiters, or reckless driving).</li>
-            <li>Invite them to a specific upcoming meet—it's easier than a vague invite.</li>
-          </ul>
+    <div class="tips-grid">
+      <article class="tip-card">
+        <div class="label">THE GOLDEN RULE</div>
+        <h3>Break the "My Car Isn't Modified Enough" Barrier</h3>
+        <p>Unbound welcomes <strong>all makes, models, and stock daily drivers</strong>. Many people feel intimidated at meets or think they can't join a car club unless they have coilovers and a remap. Your main job is making them feel welcome from day one.</p>
+        <div class="quote-box">
+          <span class="quote-label">If someone says: "Oh, it's just a stock daily..."</span>
+          "That's literally why we started Unbound. We're about good people and clean cars—you don't need a massive build list to roll with us."
         </div>
-        <div class="dont-box">
-          <h3>Avoid This</h3>
-          <ul>
-            <li>Copy-pasting the exact same comment on 20 posts in a row (IG will shadowban you).</li>
-            <li>Poaching members aggressively at another club's private stand.</li>
-            <li>Ignoring stock cars or learner/new drivers.</li>
-          </ul>
+      </article>
+
+      <article class="tip-card">
+        <div class="label">INSTAGRAM &amp; TIKTOK</div>
+        <h3>Approaching Drivers Online</h3>
+        <ul>
+          <li><strong>Engage before you DM:</strong> Like 2–3 of their recent posts and leave a genuine comment first. Cold DMs from strangers often sit in message requests unread.</li>
+          <li><strong>Compliment effort, not money:</strong> Mention how clean their paintwork looks, a great photo location, or a subtle OEM+ touch rather than just big-budget mods.</li>
+          <li><strong>Keep DMs short and human:</strong> Nobody reads a 4-paragraph sales pitch. Ask a quick question about their car first, then mention <strong>@uk.unbound</strong> once they reply.</li>
+          <li><strong>Use Stories for "Spots":</strong> If you see a clean car at a meet or on your feed, share it to your story, tag the owner, and tag <strong>@uk.unbound</strong>. People almost always repost when someone appreciates their car.</li>
+        </ul>
+      </article>
+
+      <article class="tip-card">
+        <div class="label">MEETS &amp; SHOWS</div>
+        <h3>Approaching People in Person</h3>
+        <ul>
+          <li><strong>Look for people standing solo:</strong> First-timers often hang back by their cars unsure who to talk to. Walk over, introduce yourself, and ask what they're driving.</li>
+          <li><strong>Ask easy opener questions:</strong> <em>"How long have you had it?"</em> or <em>"Have you got any plans for it?"</em> works way better than immediately pitching the club.</li>
+          <li><strong>Use the Pocket QR Page:</strong> Car parks are loud and windy. Pull up the QR code page on your phone so people can scan straight to <strong>@uk.unbound</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="tip-card">
+        <div class="label">ETIQUETTE</div>
+        <h3>Quick Do's &amp; Don'ts</h3>
+        <div class="do-dont">
+          <div class="do-box">
+            <h4>Do This</h4>
+            <ul>
+              <li>Personalise your copy-paste templates with their name or car model.</li>
+              <li>Respect meet rules (no revving, banging limiters, or reckless driving).</li>
+              <li>Invite them to a specific upcoming meet—it's easier than a vague invite.</li>
+            </ul>
+          </div>
+          <div class="dont-box">
+            <h4>Avoid This</h4>
+            <ul>
+              <li>Copy-pasting the exact same comment on 20 posts in a row (IG will shadowban you).</li>
+              <li>Poaching members aggressively at another club's private stand.</li>
+              <li>Ignoring stock cars or learner/new drivers.</li>
+            </ul>
+          </div>
         </div>
-      </div>
+      </article>
     </div>
-  </div>
+  </main>
+
+  <footer>
+    <img src="../unbound-logo.png" alt="Unbound">
+    <div>© <span id="year"></span> UNBOUND</div>
+    <div>UNITED BY PASSION • DRIVEN BY RESPECT</div>
+  </footer>
+  <script src="../script.js"></script>
 </body>
 </html>
