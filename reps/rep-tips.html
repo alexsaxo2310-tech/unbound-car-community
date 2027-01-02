@@ -38,6 +38,27 @@
     .tip-card li { margin-bottom: 10px; }
     .tip-card li:last-child { margin-bottom: 0; }
     .tip-card strong { color: #f5f5f5; }
+    .audio-note {
+      max-width: 1240px;
+      margin: 0 auto 18px;
+      color: #aaa;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .tip-audio {
+      margin-top: 20px;
+      border: 1px solid #777;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      font: 700 11px Inter, Arial, sans-serif;
+      letter-spacing: 1px;
+      padding: 12px 16px;
+      text-transform: uppercase;
+    }
+    .tip-audio:hover:not(:disabled) { background: #fff; color: #000; }
+    .tip-audio:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .tip-audio:disabled { cursor: not-allowed; opacity: .5; }
     .quote-box {
       margin-top: 18px;
       padding: 16px;
@@ -109,6 +130,8 @@
       <p>Practical ways to welcome drivers and grow the Unbound community online and at meets.</p>
     </div>
 
+    <p class="audio-note">Listen to each tip using your device's voices. A female English voice is preferred when available; voices vary by device and browser.</p>
+    <p class="audio-note" id="audio-status" role="status">Audio playback requires JavaScript and browser speech support.</p>
     <div class="tips-grid">
       <article class="tip-card">
         <div class="label">THE GOLDEN RULE</div>
@@ -118,6 +141,7 @@
           <span class="quote-label">If someone says: "Oh, it's just a stock daily..."</span>
           "That's literally why we started Unbound. We're about good people and clean cars—you don't need a massive build list to roll with us."
         </div>
+        <button class="tip-audio" type="button" disabled>Play tip</button>
       </article>
 
       <article class="tip-card">
@@ -129,6 +153,7 @@
           <li><strong>Keep DMs short and human:</strong> Nobody reads a 4-paragraph sales pitch. Ask a quick question about their car first, then mention <strong>@uk.unbound</strong> once they reply.</li>
           <li><strong>Use Stories for "Spots":</strong> If you see a clean car at a meet or on your feed, share it to your story, tag the owner, and tag <strong>@uk.unbound</strong>. People almost always repost when someone appreciates their car.</li>
         </ul>
+        <button class="tip-audio" type="button" disabled>Play tip</button>
       </article>
 
       <article class="tip-card">
@@ -139,6 +164,7 @@
           <li><strong>Ask easy opener questions:</strong> <em>"How long have you had it?"</em> or <em>"Have you got any plans for it?"</em> works way better than immediately pitching the club.</li>
           <li><strong>Use the Pocket QR Page:</strong> Car parks are loud and windy. Pull up the QR code page on your phone so people can scan straight to <strong>@uk.unbound</strong>.</li>
         </ul>
+        <button class="tip-audio" type="button" disabled>Play tip</button>
       </article>
 
       <article class="tip-card">
@@ -162,6 +188,7 @@
             </ul>
           </div>
         </div>
+        <button class="tip-audio" type="button" disabled>Play tip</button>
       </article>
     </div>
   </main>
@@ -173,5 +200,6 @@
     <div>UNITED BY PASSION • DRIVEN BY RESPECT</div>
   </footer>
   <script src="../script.js"></script>
+  <script src="rep-tips-audio.js"></script>
 </body>
 </html>
